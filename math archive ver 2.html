@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathArchive — Kho Luyện Toán</title>
+
+  <!-- Fonts: Inter + JetBrains Mono + Latin Modern Math -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for fast static math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- MathLive for interactive WYSIWYG math input + virtual math keyboard -->
+  <script defer src="https://cdn.jsdelivr.net/npm/mathlive@0.101.0/dist/mathlive.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface-subtle: #F3F4F6;
+      --border: #E2E4E9;
+      --border-strong: #CBD0D8;
+      --text: #18181B;
+      --text-muted: #52525B;
+      --text-faint: #71717A;
+      --accent: #1E293B;
+      --accent-hover: #0F172A;
+      --accent-soft: #EEF2FF;
+      --accent-blue: #1D4ED8;
+      --success: #15803D;
+      --success-bg: #F0FDF4;
+      --success-border: #BBF7D0;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --warning: #B45309;
+      --warning-bg: #FFFBEB;
+      --radius: 6px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* MathLive customization */
+    math-field {
+      font-size: 1.05rem;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      min-height: 38px;
+      outline: none;
+    }
+    math-field:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-symbol {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 4px;
+      font-family: Georgia, serif;
+      font-size: 15px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      height: 100%;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0 14px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .db-badge {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--text-faint);
+      background: var(--surface-subtle);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-blue {
+      background: var(--accent-blue);
+      color: #fff;
+      border-color: var(--accent-blue);
+    }
+    .btn-blue:hover {
+      background: #1E40AF;
+    }
+
+    .btn-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+    .btn-success.selected, .btn-success:hover {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .btn-danger.selected, .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 12.5px;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Sidebar (2-Level Hierarchy) */
+    .sidebar {
+      width: 275px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .sidebar-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-faint);
+    }
+
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .subject-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .subject-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: var(--surface-subtle);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .subject-actions {
+      display: flex;
+      gap: 2px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .icon-btn:hover {
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--text);
+    }
+
+    .section-items {
+      display: flex;
+      flex-direction: column;
+      padding: 4px;
+      gap: 2px;
+      background: var(--surface);
+    }
+
+    .section-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .section-item:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .section-item.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .section-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.75;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 24px 32px;
+      max-width: 980px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Cards & Question Blocks */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      font-family: var(--font-mono);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+    .badge-short {
+      background: #F0F9FF;
+      color: #0369A1;
+      border-color: #BAE6FD;
+    }
+    .badge-long {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #FDE68A;
+    }
+
+    .question-stem {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    /* Standardized Image Gallery (Uniform & Crisp) */
+    .image-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 10px 0 14px 0;
+    }
+
+    .math-img-frame {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      position: relative;
+      max-width: 100%;
+    }
+
+    .math-img-frame:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .math-img-frame img {
+      max-height: 220px;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 3px;
+    }
+
+    .math-img-hint {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: rgba(24, 24, 27, 0.72);
+      color: #fff;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .math-img-frame:hover .math-img-hint {
+      opacity: 1;
+    }
+
+    /* Paste Zone in Editor */
+    .paste-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      padding: 10px 12px;
+      margin-top: 8px;
+      cursor: pointer;
+      outline: none;
+    }
+    .paste-zone:focus, .paste-zone:hover {
+      border-color: var(--accent-blue);
+      background: #F8FAFC;
+    }
+    .paste-zone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+    .editor-thumb-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .editor-thumb {
+      position: relative;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: #fff;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .editor-thumb img {
+      max-height: 110px;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+    }
+    .editor-thumb-remove {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox-overlay img {
+      max-width: 94vw;
+      max-height: 90vh;
+      background: #fff;
+      padding: 8px;
+      border-radius: 6px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      cursor: default;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Sub-questions */
+    .subq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .subq-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: var(--bg);
+    }
+
+    .subq-box.solved {
+      display: none;
+    }
+
+    .subq-box.wrong-attempt {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .subq-prompt {
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    /* MCQ Grid */
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .mcq-grid {
+        grid-template-columns: 1fr;
+      }
+      .workspace {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .mcq-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .mcq-option:hover {
+      border-color: var(--accent);
+      background: var(--surface-subtle);
+    }
+
+    .mcq-option.selected {
+      border-color: var(--accent-blue);
+      background: var(--accent-soft);
+      font-weight: 500;
+    }
+
+    .mcq-option.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .mcq-option.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .option-letter {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 12.5px;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Essay Input Row */
+    .essay-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    /* Solution Drawer */
+    .solution-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 14px;
+    }
+
+    .solution-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    /* Forms & Editor */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-top: 4px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 8px 10px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent-blue);
+    }
+    .textarea {
+      min-height: 76px;
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .quick-symbols {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .sym-btn {
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .sym-btn:hover {
+      background: var(--border);
+    }
+
+    /* Exam Timer Bar */
+    .exam-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      position: sticky;
+      top: 64px;
+      z-index: 30;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .timer-display.warning {
+      color: var(--danger);
+    }
+
+    /* Self-Grading Comparison Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .compare-col {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    /* History Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-subtle);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .preset-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .preset-card {
+      padding: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      text-align: left;
+    }
+    .preset-card:hover {
+      border-color: var(--accent);
+    }
+    .preset-card.active {
+      border-color: var(--accent-blue);
+      background: var(--accent-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      z-index: 300;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-symbol">∫</span>
+        <span>MathArchive</span>
+      </div>
+
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="practice">Luyện tập (10 câu)</button>
+        <button class="nav-tab" data-tab="exam">Ôn tập bấm giờ</button>
+        <button class="nav-tab" data-tab="library">Kho bài tập</button>
+        <button class="nav-tab" data-tab="history">Lịch sử ôn tập</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span class="db-badge" id="storageIndicator" title="Lưu trữ bằng IndexedDB (hỗ trợ dung lượng lớn cho hình ảnh)">IndexedDB</span>
+        <button class="btn btn-sm" id="btnExportJson" title="Xuất toàn bộ dữ liệu & hình ảnh ra file .json">Export JSON</button>
+        <button class="btn btn-sm" id="btnImportJson" title="Khôi phục dữ liệu từ file .json">Import JSON</button>
+        <input type="file" id="fileImportInput" accept=".json" style="display:none" />
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- 2-Level Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span class="sidebar-title">Môn học & Dạng bài</span>
+          <button class="btn btn-sm" id="btnAddSubject">+ Môn</button>
+        </div>
+        <div class="subject-list" id="sidebarTree"></div>
+      </aside>
+
+      <!-- Active View Container -->
+      <main class="main-content" id="mainContainer"></main>
+    </div>
+  </div>
+
+  <!-- Modal Root -->
+  <div id="modalRoot"></div>
+  <!-- Lightbox Root -->
+  <div id="lightboxRoot"></div>
+  <!-- Toast Root -->
+  <div id="toastRoot"></div>
+
+  <script>
+    // =========================================================================
+    // 1. INDEXEDDB STORAGE LAYER + IMAGE COMPRESSION ENGINE
+    // =========================================================================
+    const DB_NAME = 'MathArchiveDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'appState';
+    const LEGACY_LOCALSTORAGE_KEY = 'math_archive_v1_data';
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function loadStateFromDB() {
+      try {
+        const db = await openDatabase();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get('main');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        console.error('IndexedDB load error:', err);
+        return null;
+      }
+    }
+
+    async function saveStateToDB(data) {
+      try {
+        const db = await openDatabase();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.put(data, 'main');
+          req.onsuccess = () => {
+            updateStorageBadge(data);
+            resolve();
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        console.error('IndexedDB save error:', err);
+        showToast('Lỗi lưu dữ liệu vào IndexedDB!');
+      }
+    }
+
+    function updateStorageBadge(data) {
+      const badge = document.getElementById('storageIndicator');
+      if (!badge) return;
+      try {
+        const bytes = new Blob([JSON.stringify(data)]).size;
+        const mb = (bytes / (1024 * 1024)).toFixed(2);
+        badge.textContent = `IDB · ${mb} MB`;
+      } catch {
+        badge.textContent = 'IDB Ready';
+      }
+    }
+
+    // Automatic smart image compression (keeps math text/graphs razor-sharp, shrinks file size by ~80%)
+    function compressImageFile(fileOrBlob, maxDimension = 1280, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+
+            // Fill white background so transparent PNG snips don't turn black in JPEG/WebP
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            // Try WebP first, fallback to JPEG
+            let dataUrl = canvas.toDataURL('image/webp', quality);
+            if (!dataUrl.startsWith('data:image/webp')) {
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
+            }
+            resolve(dataUrl);
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(fileOrBlob);
+      });
+    }
+
+    // =========================================================================
+    // 2. DEFAULT SEED DATA
+    // =========================================================================
+    const DEFAULT_DATA = {
+      subjects: [
+        {
+          id: 'sub_gt1',
+          name: 'Giải tích 1',
+          sections: [
+            {
+              id: 'sec_tp',
+              name: 'Tích phân & Nguyên hàm',
+              questions: [
+                {
+                  id: 'q_01',
+                  difficulty: 'short',
+                  stem: 'Tính tích phân xác định: $$I = \\int_{0}^{1} x e^{x^2} \\, dx$$',
+                  images: [],
+                  subQuestions: [
+                    {
+                      id: 'sq_01_a',
+                      type: 'mcq',
+                      prompt: 'Chọn giá trị đúng của $I$:',
+                      images: [],
+                      options: ['$\\frac{e - 1}{2}$', '$e - 1$', '$\\frac{e + 1}{2}$', '$2(e - 1)$'],
+                      correctOptionIndex: 0,
+                      solution: 'Đặt $u = x^2 \\Rightarrow du = 2x\\,dx \\Rightarrow x\\,dx = \\frac{du}{2}$. Đổi cận: $x=0 \\Rightarrow u=0$, $x=1 \\Rightarrow u=1$. Khi đó $I = \\frac{1}{2}\\int_0^1 e^u\\,du = \\frac{e-1}{2}$.',
+                      solutionImages: []
+                    }
+                  ]
+                },
+                {
+                  id: 'q_02',
+                  difficulty: 'short',
+                  stem: 'Tìm nguyên hàm $F(x) = \\int \\frac{2x + 1}{x^2 + x + 1} \\, dx$ (bỏ qua hằng số $C$).',
+                  images: [],
+                  subQuestions: [
+                    {
+                      id: 'sq_02_a',
+                      type: 'essay',
+                      prompt: 'Nhập biểu thức của $F(x)$:',
+                      images: [],
+                      answer: '\\ln(x^2+x+1)',
+                      solution: 'Nhận thấy tử số $(2x+1)$ chính là đạo hàm của mẫu số $(x^2+x+1)$. Do $x^2+x+1 > 0$ với mọi $x \\in \\mathbb{R}$, ta có $F(x) = \\ln(x^2+x+1) + C$.',
+                      solutionImages: []
+                    }
+                  ]
+                },
+                {
+                  id: 'q_03',
+                  difficulty: 'long',
+                  stem: 'Cho miền phẳng $D$ giới hạn bởi đường cong $y = x^2$ và đường thẳng $y = 2x$.',
+                  images: [],
+                  subQuestions: [
+                    {
+                      id: 'sq_03_a',
+                      type: 'mcq',
+                      prompt: 'a) Tìm hoành độ các giao điểm của hai đường trên:',
+                      images: [],
+                      options: ['$x = 0$ và $x = 2$', '$x = 0$ và $x = 1$', '$x = -2$ và $x = 0$', '$x = 1$ và $x = 2$'],
+                      correctOptionIndex: 0,
+                      solution: 'Giải phương trình hoành độ giao điểm: $x^2 = 2x \\Leftrightarrow x(x - 2) = 0 \\Leftrightarrow x = 0$ hoặc $x = 2$.',
+                      solutionImages: []
+                    },
+                    {
+                      id: 'sq_03_b',
+                      type: 'essay',
+                      prompt: 'b) Tính diện tích hình phẳng $D$:',
+                      images: [],
+                      answer: '\\frac{4}{3}',
+                      solution: 'Trên đoạn $[0, 2]$, ta có $2x \\ge x^2$, nên $S = \\int_0^2 (2x - x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_0^2 = 4 - \\frac{8}{3} = \\frac{4}{3}$.',
+                      solutionImages: []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: 'sec_gh',
+              name: 'Giới hạn & Liên tục',
+              questions: [
+                {
+                  id: 'q_04',
+                  difficulty: 'short',
+                  stem: 'Tính giới hạn: $$L = \\lim_{x \\to 0} \\frac{\\sin(3x)}{x}$$',
+                  images: [],
+                  subQuestions: [
+                    {
+                      id: 'sq_04_a',
+                      type: 'mcq',
+                      prompt: 'Giá trị của $L$ bằng:',
+                      images: [],
+                      options: ['$3$', '$1$', '$\\frac{1}{3}$', '$0$'],
+                      correctOptionIndex: 0,
+                      solution: 'Áp dụng giới hạn cơ bản $\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1$: $$\\lim_{x \\to 0} \\frac{\\sin(3x)}{x} = \\lim_{x \\to 0} 3 \\cdot \\frac{\\sin(3x)}{3x} = 3.$$',
+                      solutionImages: []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'sub_dstt',
+          name: 'Đại số tuyến tính',
+          sections: [
+            {
+              id: 'sec_mt',
+              name: 'Định thức & Ma trận',
+              questions: [
+                {
+                  id: 'q_05',
+                  difficulty: 'short',
+                  stem: 'Cho ma trận $A = \\begin{pmatrix} 2 & 3 \\\\ 1 & 4 \\end{pmatrix}$.',
+                  images: [],
+                  subQuestions: [
+                    {
+                      id: 'sq_05_a',
+                      type: 'essay',
+                      prompt: 'Tính định thức $\\det(A)$:',
+                      images: [],
+                      answer: '5',
+                      solution: '$\\det(A) = 2 \\cdot 4 - 3 \\cdot 1 = 8 - 3 = 5$.',
+                      solutionImages: []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      examHistory: []
+    };
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    let appData = structuredClone(DEFAULT_DATA);
+
+    let state = {
+      activeTab: 'practice', // 'practice' | 'exam' | 'library' | 'history'
+      selectedSubjectId: 'sub_gt1',
+      selectedSectionId: 'sec_tp',
+      expandedSubjects: new Set(['sub_gt1', 'sub_dstt']),
+
+      // Practice state (10 questions)
+      practicePool: [],
+      solvedSubIds: new Set(),
+      wrongSubIds: new Set(),
+      openSolutions: new Set(),
+
+      // Exam state
+      examPhase: 'setup', // 'setup' | 'running' | 'grading' | 'result'
+      examConfig: {
+        preset: '8s2l',
+        shortCount: 8,
+        longCount: 2,
+        minutes: 25
+      },
+      examQuestions: [],
+      examAnswers: {}, // subQId -> { type, value }
+      examSelfGrades: {}, // subQId -> boolean (true=correct, false=wrong)
+      examRemainingSec: 0,
+      examTotalSec: 0,
+      examTimerId: null
+    };
+
+    // =========================================================================
+    // 4. UTILITIES & MATH RENDERING
+    // =========================================================================
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function showToast(msg) {
+      const root = document.getElementById('toastRoot');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      root.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    function openLightbox(src) {
+      const root = document.getElementById('lightboxRoot');
+      root.innerHTML = `
+        <div class="lightbox-overlay" id="lightboxOverlay">
+          <button class="lightbox-close" id="btnCloseLightbox">Đóng (Esc)</button>
+          <img src="${src}" alt="Phóng to hình ảnh bài toán" />
+        </div>
+      `;
+      const close = () => { root.innerHTML = ''; };
+      document.getElementById('lightboxOverlay').onclick = (e) => {
+        if (e.target.id === 'lightboxOverlay' || e.target.id === 'btnCloseLightbox') close();
+      };
+      const escHandler = (e) => {
+        if (e.key === 'Escape') {
+          close();
+          document.removeEventListener('keydown', escHandler);
+        }
+      };
+      document.addEventListener('keydown', escHandler);
+    }
+
+    function renderImageGallery(images) {
+      if (!images || images.length === 0) return '';
+      return `
+        <div class="image-gallery">
+          ${images.map((src, idx) => `
+            <div class="math-img-frame" data-lightbox-src="${src}" title="Click để phóng to ảnh">
+              <img src="${src}" alt="Hình minh họa ${idx + 1}" />
+              <span class="math-img-hint">Phóng to</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function bindLightboxEvents(container = document) {
+      container.querySelectorAll('.math-img-frame[data-lightbox-src]').forEach(frame => {
+        frame.onclick = () => openLightbox(frame.dataset.lightboxSrc);
+      });
+    }
+
+    function renderMathIn(el) {
+      if (!el) return;
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function normalizeLatex(str) {
+      if (!str) return '';
+      return str
+        .replace(/\\left/g, '')
+        .replace(/\\right/g, '')
+        .replace(/\\,/g, '')
+        .replace(/\\;/g, '')
+        .replace(/\\!/g, '')
+        .replace(/\s+/g, '')
+        .trim();
+    }
+
+    function getCurrentSubject() {
+      return appData.subjects.find(s => s.id === state.selectedSubjectId) || appData.subjects[0] || null;
+    }
+
+    function getCurrentSection() {
+      const sub = getCurrentSubject();
+      if (!sub) return null;
+      return sub.sections.find(sec => sec.id === state.selectedSectionId) || sub.sections[0] || null;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatTime(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 5. SIDEBAR & NAVIGATION
+    // =========================================================================
+    function renderSidebar() {
+      const container = document.getElementById('sidebarTree');
+      if (!appData.subjects.length) {
+        container.innerHTML = `<div style="font-size:12.5px;color:var(--text-faint);padding:8px;">Chưa có môn học nào. Bấm "+ Môn" để tạo.</div>`;
+        return;
+      }
+
+      container.innerHTML = appData.subjects.map(sub => {
+        const isExpanded = state.expandedSubjects.has(sub.id);
+        const sectionsHtml = sub.sections.map(sec => {
+          const isActive = sec.id === state.selectedSectionId;
+          return `
+            <div class="section-item ${isActive ? 'active' : ''}" data-action="select-section" data-sub="${sub.id}" data-sec="${sec.id}">
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(sec.name)}</span>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <span class="section-count">${sec.questions.length}</span>
+                ${state.activeTab === 'library' ? `
+                  <button class="icon-btn" style="${isActive ? 'color:#fff' : ''}" data-action="delete-section" data-sub="${sub.id}" data-sec="${sec.id}" title="Xóa dạng bài">×</button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="subject-group">
+            <div class="subject-header" data-action="toggle-subject" data-sub="${sub.id}">
+              <span>${isExpanded ? '▾' : '▸'} ${escapeHtml(sub.name)}</span>
+              <div class="subject-actions">
+                <button class="icon-btn" data-action="add-section" data-sub="${sub.id}" title="Thêm dạng bài">+ Dạng</button>
+                ${state.activeTab === 'library' ? `<button class="icon-btn" data-action="delete-subject" data-sub="${sub.id}" title="Xóa môn học">×</button>` : ''}
+              </div>
+            </div>
+            ${isExpanded ? `<div class="section-items">${sectionsHtml || '<div style="font-size:12px;color:var(--text-faint);padding:6px 10px;">Trống</div>'}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-action="toggle-subject"]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          const subId = el.dataset.sub;
+          if (state.expandedSubjects.has(subId)) state.expandedSubjects.delete(subId);
+          else state.expandedSubjects.add(subId);
+          renderSidebar();
+        });
+      });
+
+      container.querySelectorAll('[data-action="select-section"]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          if (state.examPhase === 'running') {
+            if (!confirm('Bạn đang trong bài thi bấm giờ. Chuyển dạng bài sẽ hủy bài thi hiện tại. Tiếp tục?')) return;
+            stopExamTimer();
+            state.examPhase = 'setup';
+          }
+          state.selectedSubjectId = el.dataset.sub;
+          state.selectedSectionId = el.dataset.sec;
+          refreshPracticePool(false);
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('[data-action="add-section"]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const subId = btn.dataset.sub;
+          const name = prompt('Nhập tên dạng bài mới (VD: Tích phân từng phần):');
+          if (!name || !name.trim()) return;
+          const sub = appData.subjects.find(s => s.id === subId);
+          if (sub) {
+            const newSec = { id: uid('sec'), name: name.trim(), questions: [] };
+            sub.sections.push(newSec);
+            state.expandedSubjects.add(subId);
+            state.selectedSubjectId = subId;
+            state.selectedSectionId = newSec.id;
+            saveStateToDB(appData);
+            refreshPracticePool(false);
+            renderAll();
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-action="delete-section"]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!confirm('Xóa dạng bài này và toàn bộ câu hỏi bên trong?')) return;
+          const sub = appData.subjects.find(s => s.id === btn.dataset.sub);
+          if (sub) {
+            sub.sections = sub.sections.filter(sec => sec.id !== btn.dataset.sec);
+            if (state.selectedSectionId === btn.dataset.sec) {
+              state.selectedSectionId = sub.sections[0]?.id || null;
+            }
+            saveStateToDB(appData);
+            renderAll();
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-action="delete-subject"]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!confirm('Xóa môn học này và tất cả dạng bài bên trong?')) return;
+          appData.subjects = appData.subjects.filter(s => s.id !== btn.dataset.sub);
+          if (state.selectedSubjectId === btn.dataset.sub) {
+            state.selectedSubjectId = appData.subjects[0]?.id || null;
+            state.selectedSectionId = appData.subjects[0]?.sections[0]?.id || null;
+          }
+          saveStateToDB(appData);
+          renderAll();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. PRACTICE MODE (10 QUESTIONS)
+    // =========================================================================
+    function refreshPracticePool(notify = true) {
+      const sec = getCurrentSection();
+      state.solvedSubIds.clear();
+      state.wrongSubIds.clear();
+      state.openSolutions.clear();
+      if (!sec || !sec.questions.length) {
+        state.practicePool = [];
+        return;
+      }
+      state.practicePool = shuffleArray(sec.questions).slice(0, 10);
+      if (notify) showToast('Đã bốc bộ câu hỏi mới.');
+    }
+
+    function renderPracticeView(container) {
+      const sub = getCurrentSubject();
+      const sec = getCurrentSection();
+
+      if (!sub || !sec) {
+        container.innerHTML = `<div class="empty-state">Hãy chọn hoặc tạo một Môn học và Dạng bài ở thanh bên trái để bắt đầu luyện tập.</div>`;
+        return;
+      }
+
+      const totalSubCount = state.practicePool.reduce((acc, q) => acc + q.subQuestions.length, 0);
+      const solvedCount = state.practicePool.reduce(
+        (acc, q) => acc + q.subQuestions.filter(sq => state.solvedSubIds.has(sq.id)).length,
+        0
+      );
+
+      let cardsHtml = '';
+      if (sec.questions.length === 0) {
+        cardsHtml = `
+          <div class="empty-state">
+            <p style="margin-bottom:12px;">Dạng bài <strong>${escapeHtml(sec.name)}</strong> chưa có câu hỏi nào.</p>
+            <button class="btn btn-primary" id="btnGoAddFirst">+ Thêm câu hỏi đầu tiên</button>
+          </div>
+        `;
+      } else if (totalSubCount > 0 && solvedCount === totalSubCount) {
+        cardsHtml = `
+          <div class="empty-state">
+            <h3 style="margin-bottom:6px;color:var(--success);">Đã hoàn thành toàn bộ lượt luyện tập này!</h3>
+            <p style="margin-bottom:14px;">Bạn đã giải đúng ${solvedCount}/${totalSubCount} ý hỏi.</p>
+            <button class="btn btn-primary" id="btnRefreshDone">↻ Refresh lấy 10 câu mới</button>
+          </div>
+        `;
+      } else {
+        cardsHtml = state.practicePool.map((q, qIdx) => {
+          const allSubsSolved = q.subQuestions.every(sq => state.solvedSubIds.has(sq.id));
+          if (allSubsSolved) return '';
+
+          const subHtml = q.subQuestions.map(sq => {
+            if (state.solvedSubIds.has(sq.id)) return '';
+            const isWrong = state.wrongSubIds.has(sq.id);
+            const isSolOpen = state.openSolutions.has(sq.id);
+
+            let interactionHtml = '';
+            if (sq.type === 'mcq') {
+              const letters = ['A', 'B', 'C', 'D'];
+              interactionHtml = `
+                <div class="mcq-grid">
+                  ${sq.options.map((opt, idx) => `
+                    <button class="mcq-option" data-action="practice-mcq" data-sq="${sq.id}" data-idx="${idx}" data-correct="${sq.correctOptionIndex}">
+                      <span class="option-letter">${letters[idx]}</span>
+                      <span>${opt}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              `;
+            } else {
+              interactionHtml = `
+                <div class="essay-input-row">
+                  <math-field id="mf_prac_${sq.id}" placeholder="Gõ đáp án (VD: x^2, \\frac{1}{2})..."></math-field>
+                  <button class="btn btn-primary" data-action="practice-essay-check" data-sq="${sq.id}" data-ans="${escapeHtml(sq.answer)}">Kiểm tra</button>
+                  <button class="btn btn-sm" data-action="practice-essay-pass" data-sq="${sq.id}" title="Đánh dấu đã giải đúng">Đã đúng (Ẩn)</button>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="subq-box ${isWrong ? 'wrong-attempt' : ''}" id="subbox_${sq.id}">
+                <div class="subq-prompt">${sq.prompt}</div>
+                ${renderImageGallery(sq.images)}
+                ${interactionHtml}
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                  <button class="btn btn-ghost btn-sm" data-action="toggle-solution" data-sq="${sq.id}">
+                    ${isSolOpen ? '▾ Ẩn lời giải chi tiết' : '▸ Xem lời giải chi tiết'}
+                  </button>
+                  ${isWrong ? `<span style="font-size:12px;color:var(--danger);font-weight:500;">Chưa chính xác, hãy thử lại hoặc xem lời giải.</span>` : ''}
+                </div>
+                ${isSolOpen ? `
+                  <div class="solution-box">
+                    <div class="solution-label">Lời giải chi tiết ${sq.type === 'essay' ? `— Đáp án chốt: $${sq.answer}$` : ''}</div>
+                    <div>${sq.solution || 'Chưa nhập lời giải chi tiết.'}</div>
+                    ${renderImageGallery(sq.solutionImages)}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="card">
+              <div class="card-header">
+                <span style="font-weight:600;color:var(--text-muted);font-size:13px;">Câu ${qIdx + 1}</span>
+                <span class="badge ${q.difficulty === 'long' ? 'badge-long' : 'badge-short'}">
+                  ${q.difficulty === 'long' ? 'Bài dài' : 'Bài ngắn'}
+                </span>
+              </div>
+              ${q.stem ? `<div class="question-stem">${q.stem}</div>` : ''}
+              ${renderImageGallery(q.images)}
+              <div class="subq-list">${subHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      container.innerHTML = `
+        <div class="page-header">
+          <div>
+            <div class="page-title">${escapeHtml(sec.name)}</div>
+            <div class="page-subtitle">Môn: ${escapeHtml(sub.name)} · Kho hiện có ${sec.questions.length} bài · Đã giải đúng ${solvedCount}/${totalSubCount} ý trong lượt này</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn" id="btnRefreshPractice">↻ Refresh (10 câu mới)</button>
+            <button class="btn btn-primary" id="btnQuickAddFromPractice">+ Thêm bài</button>
+          </div>
+        </div>
+        ${cardsHtml}
+      `;
+
+      renderMathIn(container);
+      bindLightboxEvents(container);
+
+      const btnRefresh = document.getElementById('btnRefreshPractice');
+      if (btnRefresh) btnRefresh.onclick = () => { refreshPracticePool(true); renderPracticeView(container); };
+
+      const btnRefreshDone = document.getElementById('btnRefreshDone');
+      if (btnRefreshDone) btnRefreshDone.onclick = () => { refreshPracticePool(true); renderPracticeView(container); };
+
+      const btnQuickAdd = document.getElementById('btnQuickAddFromPractice') || document.getElementById('btnGoAddFirst');
+      if (btnQuickAdd) btnQuickAdd.onclick = () => openQuestionModal(null);
+
+      container.querySelectorAll('[data-action="practice-mcq"]').forEach(btn => {
+        btn.onclick = () => {
+          const sqId = btn.dataset.sq;
+          const picked = Number(btn.dataset.idx);
+          const correct = Number(btn.dataset.correct);
+          if (picked === correct) {
+            state.solvedSubIds.add(sqId);
+            state.wrongSubIds.delete(sqId);
+            showToast('Chính xác!');
+          } else {
+            state.wrongSubIds.add(sqId);
+          }
+          renderPracticeView(container);
+        };
+      });
+
+      container.querySelectorAll('[data-action="practice-essay-check"]').forEach(btn => {
+        btn.onclick = () => {
+          const sqId = btn.dataset.sq;
+          const expected = btn.dataset.ans;
+          const mf = document.getElementById(`mf_prac_${sqId}`);
+          const userVal = mf ? mf.value : '';
+          if (!userVal.trim()) {
+            showToast('Hãy nhập đáp án trước khi kiểm tra.');
+            return;
+          }
+          if (normalizeLatex(userVal) === normalizeLatex(expected)) {
+            state.solvedSubIds.add(sqId);
+            state.wrongSubIds.delete(sqId);
+            showToast('Đáp án trùng khớp!');
+          } else {
+            state.wrongSubIds.add(sqId);
+            state.openSolutions.add(sqId);
+          }
+          renderPracticeView(container);
+        };
+      });
+
+      container.querySelectorAll('[data-action="practice-essay-pass"]').forEach(btn => {
+        btn.onclick = () => {
+          state.solvedSubIds.add(btn.dataset.sq);
+          state.wrongSubIds.delete(btn.dataset.sq);
+          renderPracticeView(container);
+        };
+      });
+
+      container.querySelectorAll('[data-action="toggle-solution"]').forEach(btn => {
+        btn.onclick = () => {
+          const sqId = btn.dataset.sq;
+          if (state.openSolutions.has(sqId)) state.openSolutions.delete(sqId);
+          else state.openSolutions.add(sqId);
+          renderPracticeView(container);
+        };
+      });
+    }
+
+    // =========================================================================
+    // 7. TIMED EXAM MODE (SETUP -> RUNNING -> SELF-GRADING -> RESULT)
+    // =========================================================================
+    function stopExamTimer() {
+      if (state.examTimerId) {
+        clearInterval(state.examTimerId);
+        state.examTimerId = null;
+      }
+    }
+
+    function startExamSession() {
+      const sec = getCurrentSection();
+      if (!sec) return;
+
+      const shorts = shuffleArray(sec.questions.filter(q => q.difficulty === 'short'));
+      const longs = shuffleArray(sec.questions.filter(q => q.difficulty === 'long'));
+
+      const pickedShorts = shorts.slice(0, state.examConfig.shortCount);
+      const pickedLongs = longs.slice(0, state.examConfig.longCount);
+      const combined = [...pickedShorts, ...pickedLongs];
+
+      if (combined.length === 0) {
+        showToast('Dạng bài này chưa có câu hỏi phù hợp với cấu hình đã chọn.');
+        return;
+      }
+
+      if (pickedShorts.length < state.examConfig.shortCount || pickedLongs.length < state.examConfig.longCount) {
+        showToast(`Kho hiện có ${pickedShorts.length} câu ngắn và ${pickedLongs.length} câu dài. Hệ thống lấy tối đa số câu hiện có.`);
+      }
+
+      state.examQuestions = combined;
+      state.examAnswers = {};
+      state.examSelfGrades = {};
+      state.examTotalSec = Math.max(1, state.examConfig.minutes) * 60;
+      state.examRemainingSec = state.examTotalSec;
+      state.examPhase = 'running';
+
+      stopExamTimer();
+      state.examTimerId = setInterval(() => {
+        state.examRemainingSec -= 1;
+        const timerEl = document.getElementById('examTimerDisplay');
+        if (timerEl) {
+          timerEl.textContent = formatTime(Math.max(0, state.examRemainingSec));
+          if (state.examRemainingSec <= 60) timerEl.classList.add('warning');
+        }
+        if (state.examRemainingSec <= 0) {
+          submitExamSession(true);
+        }
+      }, 1000);
+
+      renderAll();
+    }
+
+    function submitExamSession(autoSubmitted = false) {
+      stopExamTimer();
+      state.examQuestions.forEach(q => {
+        q.subQuestions.forEach(sq => {
+          if (sq.type === 'essay') {
+            const mf = document.getElementById(`mf_exam_${sq.id}`);
+            if (mf) {
+              state.examAnswers[sq.id] = { type: 'essay', value: mf.value };
+            }
+          }
+        });
+      });
+
+      let hasEssay = false;
+      state.examQuestions.forEach(q => {
+        q.subQuestions.forEach(sq => {
+          if (sq.type === 'essay') {
+            hasEssay = true;
+            if (state.examSelfGrades[sq.id] === undefined) {
+              const userAns = state.examAnswers[sq.id]?.value || '';
+              state.examSelfGrades[sq.id] = normalizeLatex(userAns) !== '' && normalizeLatex(userAns) === normalizeLatex(sq.answer);
+            }
+          }
+        });
+      });
+
+      if (autoSubmitted) showToast('Hết giờ làm bài! Hệ thống đã tự động thu bài.');
+      state.examPhase = hasEssay ? 'grading' : 'result';
+      if (!hasEssay) finalizeAndSaveExamRecord();
+      renderAll();
+    }
+
+    function finalizeAndSaveExamRecord() {
+      const sec = getCurrentSection();
+      let totalSub = 0;
+      let correctSub = 0;
+
+      state.examQuestions.forEach(q => {
+        q.subQuestions.forEach(sq => {
+          totalSub += 1;
+          if (sq.type === 'mcq') {
+            const picked = state.examAnswers[sq.id]?.value;
+            if (picked === sq.correctOptionIndex) correctSub += 1;
+          } else {
+            if (state.examSelfGrades[sq.id] === true) correctSub += 1;
+          }
+        });
+      });
+
+      const spent = Math.max(1, state.examTotalSec - Math.max(0, state.examRemainingSec));
+      const record = {
+        id: uid('exam'),
+        date: new Date().toISOString(),
+        sectionName: sec ? sec.name : 'Không xác định',
+        config: `${state.examConfig.shortCount} ngắn + ${state.examConfig.longCount} dài`,
+        timeLimitMinutes: state.examConfig.minutes,
+        timeSpentSeconds: spent,
+        score: `${correctSub}/${totalSub}`
+      };
+      appData.examHistory.unshift(record);
+      saveStateToDB(appData);
+      state.examPhase = 'result';
+    }
+
+    function renderExamView(container) {
+      const sub = getCurrentSubject();
+      const sec = getCurrentSection();
+
+      if (!sub || !sec) {
+        container.innerHTML = `<div class="empty-state">Vui lòng chọn một Dạng bài ở thanh bên trái để thiết lập bài ôn tập bấm giờ.</div>`;
+        return;
+      }
+
+      if (state.examPhase === 'setup') {
+        const shortAvailable = sec.questions.filter(q => q.difficulty === 'short').length;
+        const longAvailable = sec.questions.filter(q => q.difficulty === 'long').length;
+
+        container.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-title">Ôn tập bấm giờ — ${escapeHtml(sec.name)}</div>
+              <div class="page-subtitle">Kho hiện có: <strong>${shortAvailable} bài ngắn</strong> và <strong>${longAvailable} bài dài</strong></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="form-label" style="margin-bottom:10px;">1. Chọn cấu trúc phân bổ bài tập</div>
+            <div class="preset-cards">
+              <button class="preset-card ${state.examConfig.preset === '15s' ? 'active' : ''}" data-preset="15s">
+                <div style="font-weight:600;">15 câu ngắn</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Luyện phản xạ nhanh · Gợi ý 20 phút</div>
+              </button>
+              <button class="preset-card ${state.examConfig.preset === '8s2l' ? 'active' : ''}" data-preset="8s2l">
+                <div style="font-weight:600;">8 câu ngắn + 2 câu dài</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Cấu trúc cân bằng · Gợi ý 25 phút</div>
+              </button>
+              <button class="preset-card ${state.examConfig.preset === '4l' ? 'active' : ''}" data-preset="4l">
+                <div style="font-weight:600;">4 câu dài</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Luyện giải sâu · Gợi ý 30 phút</div>
+              </button>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+              <div>
+                <label class="form-label">Số bài ngắn</label>
+                <input type="number" min="0" max="50" class="input" id="inpShortCount" value="${state.examConfig.shortCount}" />
+              </div>
+              <div>
+                <label class="form-label">Số bài dài</label>
+                <input type="number" min="0" max="30" class="input" id="inpLongCount" value="${state.examConfig.longCount}" />
+              </div>
+              <div>
+                <label class="form-label">Thời gian giới hạn (phút)</label>
+                <input type="number" min="1" max="180" class="input" id="inpMinutes" value="${state.examConfig.minutes}" />
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="btnStartExam">Bắt đầu tính giờ làm bài</button>
+          </div>
+        `;
+
+        container.querySelectorAll('.preset-card').forEach(card => {
+          card.onclick = () => {
+            const p = card.dataset.preset;
+            state.examConfig.preset = p;
+            if (p === '15s') { state.examConfig.shortCount = 15; state.examConfig.longCount = 0; state.examConfig.minutes = 20; }
+            if (p === '8s2l') { state.examConfig.shortCount = 8; state.examConfig.longCount = 2; state.examConfig.minutes = 25; }
+            if (p === '4l') { state.examConfig.shortCount = 0; state.examConfig.longCount = 4; state.examConfig.minutes = 30; }
+            renderExamView(container);
+          };
+        });
+
+        document.getElementById('inpShortCount').oninput = (e) => { state.examConfig.preset = 'custom'; state.examConfig.shortCount = Math.max(0, Number(e.target.value)); };
+        document.getElementById('inpLongCount').oninput = (e) => { state.examConfig.preset = 'custom'; state.examConfig.longCount = Math.max(0, Number(e.target.value)); };
+        document.getElementById('inpMinutes').oninput = (e) => { state.examConfig.minutes = Math.max(1, Number(e.target.value)); };
+        document.getElementById('btnStartExam').onclick = startExamSession;
+        return;
+      }
+
+      if (state.examPhase === 'running') {
+        const letters = ['A', 'B', 'C', 'D'];
+        const qHtml = state.examQuestions.map((q, idx) => {
+          const subs = q.subQuestions.map(sq => {
+            if (sq.type === 'mcq') {
+              const currentPick = state.examAnswers[sq.id]?.value;
+              return `
+                <div class="subq-box">
+                  <div class="subq-prompt">${sq.prompt}</div>
+                  ${renderImageGallery(sq.images)}
+                  <div class="mcq-grid">
+                    ${sq.options.map((opt, oIdx) => `
+                      <button class="mcq-option ${currentPick === oIdx ? 'selected' : ''}" data-action="exam-pick-mcq" data-sq="${sq.id}" data-idx="${oIdx}">
+                        <span class="option-letter">${letters[oIdx]}</span>
+                        <span>${opt}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              `;
+            } else {
+              const savedVal = state.examAnswers[sq.id]?.value || '';
+              return `
+                <div class="subq-box">
+                  <div class="subq-prompt">${sq.prompt}</div>
+                  ${renderImageGallery(sq.images)}
+                  <math-field id="mf_exam_${sq.id}" placeholder="Gõ đáp án tự luận của bạn...">${escapeHtml(savedVal)}</math-field>
+                </div>
+              `;
+            }
+          }).join('');
+
+          return `
+            <div class="card">
+              <div class="card-header">
+                <span style="font-weight:700;">Bài ${idx + 1}</span>
+                <span class="badge ${q.difficulty === 'long' ? 'badge-long' : 'badge-short'}">${q.difficulty === 'long' ? 'Bài dài' : 'Bài ngắn'}</span>
+              </div>
+              ${q.stem ? `<div class="question-stem">${q.stem}</div>` : ''}
+              ${renderImageGallery(q.images)}
+              <div class="subq-list">${subs}</div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="exam-bar">
+            <div>
+              <div style="font-weight:600;">Đang làm bài: ${escapeHtml(sec.name)}</div>
+              <div style="font-size:12px;color:var(--text-muted);">${state.examQuestions.length} bài tập · Tự luận sẽ tự đối chiếu sau khi nộp</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div class="timer-display ${state.examRemainingSec <= 60 ? 'warning' : ''}" id="examTimerDisplay">${formatTime(state.examRemainingSec)}</div>
+              <button class="btn btn-primary" id="btnSubmitExam">Nộp bài</button>
+            </div>
+          </div>
+          ${qHtml}
+        `;
+
+        renderMathIn(container);
+        bindLightboxEvents(container);
+
+        container.querySelectorAll('[data-action="exam-pick-mcq"]').forEach(btn => {
+          btn.onclick = () => {
+            state.examQuestions.forEach(q => q.subQuestions.forEach(sq => {
+              if (sq.type === 'essay') {
+                const mf = document.getElementById(`mf_exam_${sq.id}`);
+                if (mf) state.examAnswers[sq.id] = { type: 'essay', value: mf.value };
+              }
+            }));
+            state.examAnswers[btn.dataset.sq] = { type: 'mcq', value: Number(btn.dataset.idx) };
+            renderExamView(container);
+          };
+        });
+
+        document.getElementById('btnSubmitExam').onclick = () => {
+          if (confirm('Xác nhận nộp bài và chuyển sang bước đối chiếu kết quả?')) {
+            submitExamSession(false);
+          }
+        };
+        return;
+      }
+
+      if (state.examPhase === 'grading' || state.examPhase === 'result') {
+        const isGrading = state.examPhase === 'grading';
+        const letters = ['A', 'B', 'C', 'D'];
+        let totalSub = 0;
+        let correctSub = 0;
+
+        const reviewHtml = state.examQuestions.map((q, idx) => {
+          const subsHtml = q.subQuestions.map(sq => {
+            totalSub += 1;
+            if (sq.type === 'mcq') {
+              const picked = state.examAnswers[sq.id]?.value;
+              const isRight = picked === sq.correctOptionIndex;
+              if (isRight) correctSub += 1;
+
+              return `
+                <div class="subq-box" style="border-left: 3px solid ${isRight ? 'var(--success)' : 'var(--danger)'};">
+                  <div class="subq-prompt">${sq.prompt}</div>
+                  ${renderImageGallery(sq.images)}
+                  <div style="font-size:13.5px;margin-bottom:6px;">
+                    Bạn chọn: <strong>${picked !== undefined ? `${letters[picked]}. ${sq.options[picked]}` : 'Bỏ trống'}</strong>
+                    — Đáp án đúng: <strong style="color:var(--success);">${letters[sq.correctOptionIndex]}. ${sq.options[sq.correctOptionIndex]}</strong>
+                  </div>
+                  <div class="solution-box">
+                    <div class="solution-label">Lời giải chi tiết</div>
+                    <div>${sq.solution || 'Không có lời giải.'}</div>
+                    ${renderImageGallery(sq.solutionImages)}
+                  </div>
+                </div>
+              `;
+            } else {
+              const userLatex = state.examAnswers[sq.id]?.value || '';
+              const isRight = state.examSelfGrades[sq.id] === true;
+              if (isRight) correctSub += 1;
+
+              return `
+                <div class="subq-box" style="border-left: 3px solid ${isRight ? 'var(--success)' : 'var(--danger)'};">
+                  <div class="subq-prompt">${sq.prompt}</div>
+                  ${renderImageGallery(sq.images)}
+                  <div class="compare-grid">
+                    <div class="compare-col">
+                      <div class="solution-label">Bài làm của bạn</div>
+                      <div>${userLatex ? `$$${userLatex}$$` : '<em style="color:var(--text-faint);">Bỏ trống</em>'}</div>
+                    </div>
+                    <div class="compare-col">
+                      <div class="solution-label">Đáp án chuẩn</div>
+                      <div>$$${sq.answer}$$</div>
+                    </div>
+                  </div>
+                  ${isGrading ? `
+                    <div style="display:flex;align-items:center;gap:8px;margin-top:8px;">
+                      <span style="font-size:13px;font-weight:600;">Tự đối chiếu kết quả:</span>
+                      <button class="btn btn-sm btn-success ${isRight ? 'selected' : ''}" data-action="self-grade" data-sq="${sq.id}" data-val="1">✓ Đúng</button>
+                      <button class="btn btn-sm btn-danger ${!isRight ? 'selected' : ''}" data-action="self-grade" data-sq="${sq.id}" data-val="0">✕ Sai</button>
+                    </div>
+                  ` : ''}
+                  <div class="solution-box">
+                    <div class="solution-label">Lời giải chi tiết</div>
+                    <div>${sq.solution || 'Không có lời giải.'}</div>
+                    ${renderImageGallery(sq.solutionImages)}
+                  </div>
+                </div>
+              `;
+            }
+          }).join('');
+
+          return `
+            <div class="card">
+              <div class="card-header">
+                <span style="font-weight:700;">Bài ${idx + 1}</span>
+                <span class="badge ${q.difficulty === 'long' ? 'badge-long' : 'badge-short'}">${q.difficulty === 'long' ? 'Bài dài' : 'Bài ngắn'}</span>
+              </div>
+              ${q.stem ? `<div class="question-stem">${q.stem}</div>` : ''}
+              ${renderImageGallery(q.images)}
+              <div class="subq-list">${subsHtml}</div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="page-header">
+            <div>
+              <div class="page-title">${isGrading ? 'Đối chiếu & Chấm điểm phần Tự luận' : 'Kết quả bài ôn tập'}</div>
+              <div class="page-subtitle">Điểm số hiện tại: <strong>${correctSub}/${totalSub} ý đúng</strong> · Thời gian thực làm: ${formatTime(state.examTotalSec - Math.max(0, state.examRemainingSec))}</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              ${isGrading
+                ? `<button class="btn btn-primary" id="btnFinalizeGrade">Hoàn tất & Lưu kết quả</button>`
+                : `<button class="btn btn-primary" id="btnBackToExamSetup">Làm đề mới</button>`}
+            </div>
+          </div>
+          ${reviewHtml}
+        `;
+
+        renderMathIn(container);
+        bindLightboxEvents(container);
+
+        container.querySelectorAll('[data-action="self-grade"]').forEach(btn => {
+          btn.onclick = () => {
+            state.examSelfGrades[btn.dataset.sq] = btn.dataset.val === '1';
+            renderExamView(container);
+          };
+        });
+
+        const btnFinalize = document.getElementById('btnFinalizeGrade');
+        if (btnFinalize) {
+          btnFinalize.onclick = () => {
+            finalizeAndSaveExamRecord();
+            showToast('Đã lưu kết quả vào Lịch sử ôn tập!');
+            renderExamView(container);
+          };
+        }
+
+        const btnBack = document.getElementById('btnBackToExamSetup');
+        if (btnBack) {
+          btnBack.onclick = () => {
+            state.examPhase = 'setup';
+            renderExamView(container);
+          };
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. LIBRARY & QUESTION EDITOR (WITH MULTI-IMAGE PASTE IN ALL 3 ZONES)
+    // =========================================================================
+    function renderLibraryView(container) {
+      const sub = getCurrentSubject();
+      const sec = getCurrentSection();
+
+      if (!sub || !sec) {
+        container.innerHTML = `<div class="empty-state">Hãy tạo hoặc chọn một Dạng bài bên trái để quản lý câu hỏi.</div>`;
+        return;
+      }
+
+      const listHtml = sec.questions.length === 0
+        ? `<div class="empty-state">Chưa có bài tập nào trong dạng <strong>${escapeHtml(sec.name)}</strong>.</div>`
+        : sec.questions.map((q, idx) => {
+            const totalImgs = (q.images?.length || 0) + q.subQuestions.reduce((sum, s) => sum + (s.images?.length || 0) + (s.solutionImages?.length || 0), 0);
+            const subSummary = q.subQuestions.map((sq, sIdx) => `
+              <div style="padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:4px;margin-top:6px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-bottom:4px;">
+                  <span>Ý ${sIdx + 1} (${sq.type === 'mcq' ? 'Trắc nghiệm ABCD' : 'Tự luận'})</span>
+                  <span>Đáp án: <strong>${sq.type === 'mcq' ? ['A', 'B', 'C', 'D'][sq.correctOptionIndex] : `$${sq.answer}$`}</strong></span>
+                </div>
+                <div>${sq.prompt}</div>
+                ${renderImageGallery(sq.images)}
+              </div>
+            `).join('');
+
+            return `
+              <div class="card">
+                <div class="card-header">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <strong>#${idx + 1}</strong>
+                    <span class="badge ${q.difficulty === 'long' ? 'badge-long' : 'badge-short'}">${q.difficulty === 'long' ? 'Bài dài' : 'Bài ngắn'}</span>
+                    <span class="badge">${q.subQuestions.length} ý hỏi</span>
+                    ${totalImgs > 0 ? `<span class="badge">${totalImgs} ảnh</span>` : ''}
+                  </div>
+                  <div style="display:flex;gap:6px;">
+                    <button class="btn btn-sm" data-action="edit-q" data-qid="${q.id}">Sửa</button>
+                    <button class="btn btn-sm btn-danger" data-action="delete-q" data-qid="${q.id}">Xóa</button>
+                  </div>
+                </div>
+                ${q.stem ? `<div class="question-stem">${q.stem}</div>` : ''}
+                ${renderImageGallery(q.images)}
+                ${subSummary}
+              </div>
+            `;
+          }).join('');
+
+      container.innerHTML = `
+        <div class="page-header">
+          <div>
+            <div class="page-title">Kho bài tập: ${escapeHtml(sec.name)}</div>
+            <div class="page-subtitle">Môn: ${escapeHtml(sub.name)} · Tổng cộng ${sec.questions.length} bài tập</div>
+          </div>
+          <button class="btn btn-primary" id="btnNewQuestion">+ Tạo câu hỏi mới</button>
+        </div>
+        ${listHtml}
+      `;
+
+      renderMathIn(container);
+      bindLightboxEvents(container);
+
+      document.getElementById('btnNewQuestion').onclick = () => openQuestionModal(null);
+
+      container.querySelectorAll('[data-action="edit-q"]').forEach(btn => {
+        btn.onclick = () => {
+          const q = sec.questions.find(item => item.id === btn.dataset.qid);
+          if (q) openQuestionModal(q);
+        };
+      });
+
+      container.querySelectorAll('[data-action="delete-q"]').forEach(btn => {
+        btn.onclick = () => {
+          if (!confirm('Xóa bài tập này khỏi kho?')) return;
+          sec.questions = sec.questions.filter(item => item.id !== btn.dataset.qid);
+          saveStateToDB(appData);
+          refreshPracticePool(false);
+          renderLibraryView(container);
+        };
+      });
+    }
+
+    // Question Editor Modal (Supports Ctrl+V image paste in Stem, each SubQuestion, and each Solution)
+    function openQuestionModal(existingQuestion) {
+      const sec = getCurrentSection();
+      if (!sec) return;
+
+      const draft = existingQuestion
+        ? structuredClone(existingQuestion)
+        : {
+            id: uid('q'),
+            difficulty: 'short',
+            stem: '',
+            images: [],
+            subQuestions: [
+              {
+                id: uid('sq'),
+                type: 'mcq',
+                prompt: '',
+                images: [],
+                options: ['', '', '', ''],
+                correctOptionIndex: 0,
+                solution: '',
+                solutionImages: []
+              }
+            ]
+          };
+
+      if (!draft.images) draft.images = [];
+      draft.subQuestions.forEach(sq => {
+        if (!sq.images) sq.images = [];
+        if (!sq.solutionImages) sq.solutionImages = [];
+      });
+
+      const modalRoot = document.getElementById('modalRoot');
+
+      function renderPasteBox(zoneKey, imagesArray, labelText) {
+        return `
+          <div class="paste-zone" tabindex="0" data-paste-zone="${zoneKey}" title="Click vào khung này rồi nhấn Ctrl + V để dán ảnh từ clipboard">
+            <div class="paste-zone-header">
+              <span>📋 <strong>${labelText}</strong>: Click vào đây rồi nhấn <kbd style="background:#fff;border:1px solid var(--border-strong);padding:1px 5px;border-radius:3px;">Ctrl + V</kbd> để dán ảnh (không giới hạn số lượng)</span>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                + Chọn file ảnh
+                <input type="file" accept="image/*" multiple data-file-zone="${zoneKey}" style="display:none;" />
+              </label>
+            </div>
+            ${imagesArray.length > 0 ? `
+              <div class="editor-thumb-grid">
+                ${imagesArray.map((src, idx) => `
+                  <div class="editor-thumb">
+                    <img src="${src}" alt="Ảnh ${idx + 1}" />
+                    <button type="button" class="editor-thumb-remove" data-remove-img-zone="${zoneKey}" data-img-idx="${idx}" title="Xóa ảnh này">×</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function renderModal() {
+        const subFormsHtml = draft.subQuestions.map((sq, idx) => `
+          <div class="card" style="background:var(--bg);margin-bottom:12px;">
+            <div class="card-header">
+              <strong>Ý hỏi ${idx + 1}</strong>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select class="select" style="width:auto;padding:4px 8px;" data-sq-type="${idx}">
+                  <option value="mcq" ${sq.type === 'mcq' ? 'selected' : ''}>Trắc nghiệm 4 đáp án (ABCD)</option>
+                  <option value="essay" ${sq.type === 'essay' ? 'selected' : ''}>Tự luận điền đáp án</option>
+                </select>
+                ${draft.subQuestions.length > 1 ? `<button type="button" class="btn btn-sm btn-danger" data-remove-sq="${idx}">Xóa ý</button>` : ''}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nội dung câu hỏi (dùng $...$ cho công thức toán)</label>
+              <input type="text" class="input" data-sq-prompt="${idx}" value="${escapeHtml(sq.prompt)}" placeholder="VD: a) Tính tích phân $I = \\int_0^1 x^2 dx$:" />
+              ${renderPasteBox(`sq_img_${idx}`, sq.images, 'Ảnh minh họa cho ý này')}
+            </div>
+
+            ${sq.type === 'mcq' ? `
+              <div class="form-group">
+                <label class="form-label">4 Lựa chọn ABCD (tích chọn đáp án đúng)</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  ${['A', 'B', 'C', 'D'].map((letChar, oIdx) => `
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <input type="radio" name="correct_${idx}" value="${oIdx}" ${sq.correctOptionIndex === oIdx ? 'checked' : ''} data-sq-correct="${idx}" />
+                      <span style="font-family:var(--font-mono);font-weight:600;">${letChar}.</span>
+                      <input type="text" class="input" data-sq-opt="${idx}_${oIdx}" value="${escapeHtml(sq.options[oIdx] || '')}" placeholder="Đáp án ${letChar} (VD: $\\frac{1}{3}$)" />
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="form-group">
+                <label class="form-label">Đáp án chốt chuẩn (gõ trực quan, tự động sinh LaTeX)</label>
+                <math-field id="mf_editor_ans_${idx}">${escapeHtml(sq.answer || '')}</math-field>
+              </div>
+            `}
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Lời giải chi tiết (hiển thị khi bấm Xem lời giải hoặc sau khi nộp bài)</label>
+              <textarea class="textarea" data-sq-sol="${idx}" placeholder="Nhập các bước giải chi tiết...">${escapeHtml(sq.solution || '')}</textarea>
+              ${renderPasteBox(`sq_sol_img_${idx}`, sq.solutionImages, 'Ảnh minh họa lời giải')}
+            </div>
+          </div>
+        `).join('');
+
+        modalRoot.innerHTML = `
+          <div class="modal-backdrop">
+            <div class="modal-dialog">
+              <div class="modal-header">
+                <span>${existingQuestion ? 'Chỉnh sửa bài tập' : 'Thêm bài tập mới vào: ' + escapeHtml(sec.name)}</span>
+                <button class="icon-btn" id="btnCloseModal" style="font-size:18px;">×</button>
+              </div>
+              <div class="modal-body">
+                <div style="display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-bottom:14px;">
+                  <div>
+                    <label class="form-label">Phân loại độ dài</label>
+                    <select class="select" id="edDifficulty">
+                      <option value="short" ${draft.difficulty === 'short' ? 'selected' : ''}>Bài ngắn (giải nhanh)</option>
+                      <option value="long" ${draft.difficulty === 'long' ? 'selected' : ''}>Bài dài (nhiều bước / nhiều ý)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label">Chèn nhanh cú pháp LaTeX vào ô đang nhập</label>
+                    <div class="quick-symbols" id="quickSymBar">
+                      <button type="button" class="sym-btn" data-insert="\\frac{}{}">Phân số</button>
+                      <button type="button" class="sym-btn" data-insert="\\sqrt{}">Căn bậc 2</button>
+                      <button type="button" class="sym-btn" data-insert="\\int_{}^{}">Tích phân</button>
+                      <button type="button" class="sym-btn" data-insert="\\lim_{x \\to }">Giới hạn</button>
+                      <button type="button" class="sym-btn" data-insert="\\sum_{}^{}">Tổng Σ</button>
+                      <button type="button" class="sym-btn" data-insert="\\infty">∞</button>
+                      <button type="button" class="sym-btn" data-insert="\\mathbb{R}">ℝ</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Đề dẫn chung (có thể bỏ trống nếu câu đơn chỉ có 1 ý bên dưới)</label>
+                  <textarea class="textarea" id="edStem" placeholder="VD: Cho hàm số $f(x) = x^3 - 3x + 1$...">${escapeHtml(draft.stem)}</textarea>
+                  ${renderPasteBox('stem_img', draft.images, 'Ảnh minh họa đề dẫn chung')}
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <span class="form-label" style="margin:0;">Danh sách các ý hỏi bên trong (${draft.subQuestions.length} ý)</span>
+                  <button type="button" class="btn btn-sm" id="btnAddSubQ">+ Thêm ý nhỏ (a, b, c...)</button>
+                </div>
+
+                ${subFormsHtml}
+
+                <div class="card" style="background:var(--surface-subtle);margin-bottom:0;">
+                  <div class="form-label">Xem trước hiển thị công thức toán & hình ảnh</div>
+                  <div id="liveMathPreview" style="font-size:14.5px;min-height:28px;"></div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn" id="btnCancelModal">Hủy</button>
+                <button type="button" class="btn btn-primary" id="btnSaveQuestion">Lưu bài tập</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Sync inputs to draft
+        function syncDraftFromDom() {
+          draft.difficulty = document.getElementById('edDifficulty').value;
+          draft.stem = document.getElementById('edStem').value;
+          draft.subQuestions.forEach((sq, idx) => {
+            const pEl = modalRoot.querySelector(`[data-sq-prompt="${idx}"]`);
+            if (pEl) sq.prompt = pEl.value;
+            const sEl = modalRoot.querySelector(`[data-sq-sol="${idx}"]`);
+            if (sEl) sq.solution = sEl.value;
+            if (sq.type === 'mcq') {
+              for (let o = 0; o < 4; o++) {
+                const oEl = modalRoot.querySelector(`[data-sq-opt="${idx}_${o}"]`);
+                if (oEl) sq.options[o] = oEl.value;
+              }
+            } else {
+              const mf = document.getElementById(`mf_editor_ans_${idx}`);
+              if (mf) sq.answer = mf.value;
+            }
+          });
+        }
+
+        function getTargetImageArray(zoneKey) {
+          if (zoneKey === 'stem_img') return draft.images;
+          if (zoneKey.startsWith('sq_img_')) {
+            const idx = Number(zoneKey.replace('sq_img_', ''));
+            return draft.subQuestions[idx]?.images;
+          }
+          if (zoneKey.startsWith('sq_sol_img_')) {
+            const idx = Number(zoneKey.replace('sq_sol_img_', ''));
+            return draft.subQuestions[idx]?.solutionImages;
+          }
+          return null;
+        }
+
+        async function handleImageFilesAdded(zoneKey, fileList) {
+          const targetArr = getTargetImageArray(zoneKey);
+          if (!targetArr || !fileList || fileList.length === 0) return;
+
+          syncDraftFromDom();
+          let addedCount = 0;
+          for (const file of fileList) {
+            if (!file.type.startsWith('image/')) continue;
+            try {
+              const compressedDataUrl = await compressImageFile(file);
+              targetArr.push(compressedDataUrl);
+              addedCount++;
+            } catch (err) {
+              console.error('Image compression error:', err);
+            }
+          }
+          if (addedCount > 0) {
+            showToast(`Đã thêm & tối ưu ${addedCount} hình ảnh!`);
+            renderModal();
+          }
+        }
+
+        function updateLivePreview() {
+          syncDraftFromDom();
+          const prev = document.getElementById('liveMathPreview');
+          if (!prev) return;
+          let html = draft.stem ? `<div style="margin-bottom:6px;">${draft.stem}</div>` : '';
+          html += renderImageGallery(draft.images);
+          draft.subQuestions.forEach((sq, i) => {
+            html += `<div style="margin-top:6px;"><strong>Ý ${i + 1}:</strong> ${sq.prompt}</div>`;
+            html += renderImageGallery(sq.images);
+            if (sq.type === 'mcq') {
+              html += `<div style="font-size:13px;color:var(--text-muted);">${sq.options.map((o, k) => `${['A','B','C','D'][k]}. ${o}`).join(' &nbsp;|&nbsp; ')}</div>`;
+            } else if (sq.answer) {
+              html += `<div style="font-size:13px;color:var(--success);">Đáp án: $${sq.answer}$</div>`;
+            }
+          });
+          prev.innerHTML = html || '<span style="color:var(--text-faint);">Nội dung xem trước sẽ hiển thị tại đây...</span>';
+          renderMathIn(prev);
+          bindLightboxEvents(prev);
+        }
+
+        updateLivePreview();
+
+        // Bind Paste Events on all paste zones
+        modalRoot.querySelectorAll('.paste-zone[data-paste-zone]').forEach(zone => {
+          zone.addEventListener('paste', async (e) => {
+            const items = e.clipboardData?.items;
+            if (!items) return;
+            const imageFiles = [];
+            for (const item of items) {
+              if (item.type.startsWith('image/')) {
+                const file = item.getAsFile();
+                if (file) imageFiles.push(file);
+              }
+            }
+            if (imageFiles.length > 0) {
+              e.preventDefault();
+              await handleImageFilesAdded(zone.dataset.pasteZone, imageFiles);
+            }
+          });
+        });
+
+        // Bind File Input Upload fallback
+        modalRoot.querySelectorAll('input[type="file"][data-file-zone]').forEach(inp => {
+          inp.addEventListener('change', async (e) => {
+            await handleImageFilesAdded(inp.dataset.fileZone, e.target.files);
+          });
+        });
+
+        // Bind Remove Thumbnail buttons
+        modalRoot.querySelectorAll('[data-remove-img-zone]').forEach(btn => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            syncDraftFromDom();
+            const arr = getTargetImageArray(btn.dataset.removeImgZone);
+            const idx = Number(btn.dataset.imgIdx);
+            if (arr) arr.splice(idx, 1);
+            renderModal();
+          };
+        });
+
+        let lastFocusedInput = document.getElementById('edStem');
+        modalRoot.querySelectorAll('input[type="text"], textarea').forEach(inp => {
+          inp.addEventListener('focus', () => { lastFocusedInput = inp; });
+          inp.addEventListener('input', updateLivePreview);
+        });
+
+        modalRoot.querySelectorAll('#quickSymBar .sym-btn').forEach(btn => {
+          btn.onclick = () => {
+            if (!lastFocusedInput) return;
+            const snippet = `$${btn.dataset.insert}$`;
+            const start = lastFocusedInput.selectionStart || 0;
+            const end = lastFocusedInput.selectionEnd || 0;
+            const val = lastFocusedInput.value;
+            lastFocusedInput.value = val.slice(0, start) + snippet + val.slice(end);
+            lastFocusedInput.focus();
+            updateLivePreview();
+          };
+        });
+
+        modalRoot.querySelectorAll('[data-sq-type]').forEach(sel => {
+          sel.onchange = () => {
+            syncDraftFromDom();
+            const idx = Number(sel.dataset.sqType);
+            draft.subQuestions[idx].type = sel.value;
+            if (sel.value === 'mcq' && !draft.subQuestions[idx].options) {
+              draft.subQuestions[idx].options = ['', '', '', ''];
+              draft.subQuestions[idx].correctOptionIndex = 0;
+            }
+            renderModal();
+          };
+        });
+
+        modalRoot.querySelectorAll('[data-sq-correct]').forEach(rad => {
+          rad.onchange = () => {
+            draft.subQuestions[Number(rad.dataset.sqCorrect)].correctOptionIndex = Number(rad.value);
+          };
+        });
+
+        modalRoot.querySelectorAll('[data-remove-sq]').forEach(btn => {
+          btn.onclick = () => {
+            syncDraftFromDom();
+            draft.subQuestions.splice(Number(btn.dataset.removeSq), 1);
+            renderModal();
+          };
+        });
+
+        document.getElementById('btnAddSubQ').onclick = () => {
+          syncDraftFromDom();
+          draft.subQuestions.push({
+            id: uid('sq'),
+            type: 'mcq',
+            prompt: '',
+            images: [],
+            options: ['', '', '', ''],
+            correctOptionIndex: 0,
+            solution: '',
+            solutionImages: []
+          });
+          renderModal();
+        };
+
+        const closeModal = () => { modalRoot.innerHTML = ''; };
+        document.getElementById('btnCloseModal').onclick = closeModal;
+        document.getElementById('btnCancelModal').onclick = closeModal;
+
+        document.getElementById('btnSaveQuestion').onclick = async () => {
+          syncDraftFromDom();
+          for (let i = 0; i < draft.subQuestions.length; i++) {
+            const sq = draft.subQuestions[i];
+            if (!sq.prompt.trim() && (!sq.images || sq.images.length === 0)) {
+              alert(`Ý hỏi ${i + 1} đang để trống cả chữ lẫn hình ảnh.`);
+              return;
+            }
+            if (sq.type === 'essay' && !sq.answer.trim()) {
+              alert(`Ý hỏi ${i + 1} (Tự luận) cần nhập đáp án chốt.`);
+              return;
+            }
+          }
+
+          if (existingQuestion) {
+            const idx = sec.questions.findIndex(q => q.id === existingQuestion.id);
+            if (idx !== -1) sec.questions[idx] = draft;
+          } else {
+            sec.questions.push(draft);
+          }
+
+          await saveStateToDB(appData);
+          refreshPracticePool(false);
+          closeModal();
+          showToast('Đã lưu bài tập vào kho!');
+          renderAll();
+        };
+      }
+
+      renderModal();
+    }
+
+    // =========================================================================
+    // 9. EXAM HISTORY VIEW
+    // =========================================================================
+    function renderHistoryView(container) {
+      const rows = appData.examHistory.map(rec => {
+        const d = new Date(rec.date);
+        const dateStr = `${d.toLocaleDateString('vi-VN')} ${d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}`;
+        return `
+          <tr>
+            <td style="font-family:var(--font-mono);font-size:12.5px;">${dateStr}</td>
+            <td><strong>${escapeHtml(rec.sectionName)}</strong></td>
+            <td>${escapeHtml(rec.config)}</td>
+            <td>${formatTime(rec.timeSpentSeconds)} / ${rec.timeLimitMinutes} phút</td>
+            <td><span class="badge badge-short" style="font-weight:700;">${escapeHtml(rec.score)}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="page-header">
+          <div>
+            <div class="page-title">Lịch sử ôn tập bấm giờ</div>
+            <div class="page-subtitle">Ghi nhận các phiên thi đã hoàn thành (${appData.examHistory.length} lượt)</div>
+          </div>
+          ${appData.examHistory.length > 0 ? `<button class="btn btn-sm btn-danger" id="btnClearHistory">Xóa lịch sử</button>` : ''}
+        </div>
+        ${appData.examHistory.length === 0
+          ? `<div class="empty-state">Chưa có lịch sử bài thi nào. Hãy chuyển sang tab "Ôn tập bấm giờ" để bắt đầu.</div>`
+          : `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Thời gian thi</th>
+                    <th>Dạng bài</th>
+                    <th>Cấu trúc đề</th>
+                    <th>Thời gian làm bài</th>
+                    <th>Kết quả</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          `
+        }
+      `;
+
+      const btnClear = document.getElementById('btnClearHistory');
+      if (btnClear) {
+        btnClear.onclick = async () => {
+          if (!confirm('Xóa toàn bộ lịch sử ôn tập?')) return;
+          appData.examHistory = [];
+          await saveStateToDB(appData);
+          renderHistoryView(container);
+        };
+      }
+    }
+
+    // =========================================================================
+    // 10. GLOBAL RENDER & INITIALIZATION (WITH MIGRATION FROM LOCALSTORAGE)
+    // =========================================================================
+    function renderAll() {
+      document.querySelectorAll('#navTabs .nav-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tab === state.activeTab);
+      });
+
+      renderSidebar();
+
+      const main = document.getElementById('mainContainer');
+      if (state.activeTab === 'practice') renderPracticeView(main);
+      if (state.activeTab === 'exam') renderExamView(main);
+      if (state.activeTab === 'library') renderLibraryView(main);
+      if (state.activeTab === 'history') renderHistoryView(main);
+    }
+
+    // Top Navigation Tabs
+    document.querySelectorAll('#navTabs .nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (state.examPhase === 'running' && tab.dataset.tab !== 'exam') {
+          if (!confirm('Bạn đang làm bài thi bấm giờ. Rời khỏi tab này sẽ hủy bài thi hiện tại?')) return;
+          stopExamTimer();
+          state.examPhase = 'setup';
+        }
+        state.activeTab = tab.dataset.tab;
+        renderAll();
+      });
+    });
+
+    // Add Subject
+    document.getElementById('btnAddSubject').addEventListener('click', async () => {
+      const name = prompt('Nhập tên Môn học mới (VD: Giải tích 2, Xác suất thống kê):');
+      if (!name || !name.trim()) return;
+      const newSub = {
+        id: uid('sub'),
+        name: name.trim(),
+        sections: [{ id: uid('sec'), name: 'Dạng bài 1', questions: [] }]
+      };
+      appData.subjects.push(newSub);
+      state.expandedSubjects.add(newSub.id);
+      state.selectedSubjectId = newSub.id;
+      state.selectedSectionId = newSub.sections[0].id;
+      await saveStateToDB(appData);
+      refreshPracticePool(false);
+      renderAll();
+    });
+
+    // Export JSON
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `MathArchive_Backup_${dateStamp}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file sao lưu JSON (bao gồm toàn bộ hình ảnh)!');
+    });
+
+    // Import JSON
+    document.getElementById('btnImportJson').addEventListener('click', () => {
+      document.getElementById('fileImportInput').click();
+    });
+
+    document.getElementById('fileImportInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (evt) => {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (!parsed || !Array.isArray(parsed.subjects)) {
+            throw new Error('Cấu trúc file JSON không hợp lệ.');
+          }
+          appData = {
+            subjects: parsed.subjects,
+            examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
+          };
+          state.selectedSubjectId = appData.subjects[0]?.id || null;
+          state.selectedSectionId = appData.subjects[0]?.sections[0]?.id || null;
+          if (state.selectedSubjectId) state.expandedSubjects.add(state.selectedSubjectId);
+          await saveStateToDB(appData);
+          refreshPracticePool(false);
+          renderAll();
+          showToast('Đã khôi phục dữ liệu từ file JSON thành công!');
+        } catch (err) {
+          alert('Lỗi đọc file JSON: ' + err.message);
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', async () => {
+      const dbData = await loadStateFromDB();
+      if (dbData && Array.isArray(dbData.subjects)) {
+        appData = dbData;
+      } else {
+        // Check if legacy localStorage data exists and migrate automatically
+        const legacyRaw = localStorage.getItem(LEGACY_LOCALSTORAGE_KEY);
+        if (legacyRaw) {
+          try {
+            const parsed = JSON.parse(legacyRaw);
+            if (parsed && Array.isArray(parsed.subjects)) {
+              appData = parsed;
+            }
+          } catch {}
+        }
+        await saveStateToDB(appData);
+      }
+
+      updateStorageBadge(appData);
+      state.selectedSubjectId = appData.subjects[0]?.id || null;
+      state.selectedSectionId = appData.subjects[0]?.sections[0]?.id || null;
+      if (state.selectedSubjectId) state.expandedSubjects.add(state.selectedSubjectId);
+
+      refreshPracticePool(false);
+      renderAll();
+    });
+  </script>
+</body>
+</html>
