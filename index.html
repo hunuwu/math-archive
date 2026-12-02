@@ -257,23 +257,23 @@
       margin: 0 auto;
     }
 
-    /* Sidebar (2-Level Hierarchy) */
+    /* Sidebar (Unlimited Recursive Tree) */
     .sidebar {
-      width: 275px;
+      width: 295px;
       flex-shrink: 0;
       background: var(--surface);
       border-right: 1px solid var(--border);
       padding: 16px 12px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .sidebar-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 6px;
+      padding: 0 4px;
     }
 
     .sidebar-title {
@@ -284,85 +284,146 @@
       color: var(--text-faint);
     }
 
-    .subject-list {
+    .tree-container {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 2px;
       overflow-y: auto;
     }
 
-    .subject-group {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--bg);
-      overflow: hidden;
-    }
-
-    .subject-header {
+    .tree-node-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 10px;
-      background: var(--surface-subtle);
-      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 4px;
       font-size: 13px;
+      color: var(--text-muted);
       cursor: pointer;
       user-select: none;
+      gap: 4px;
+      min-height: 30px;
     }
 
-    .subject-actions {
-      display: flex;
-      gap: 2px;
-    }
-
-    .icon-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 2px 5px;
-      border-radius: 4px;
-      font-size: 12px;
-    }
-    .icon-btn:hover {
-      background: rgba(0, 0, 0, 0.06);
-      color: var(--text);
-    }
-
-    .section-items {
-      display: flex;
-      flex-direction: column;
-      padding: 4px;
-      gap: 2px;
-      background: var(--surface);
-    }
-
-    .section-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 10px;
-      border-radius: 4px;
-      font-size: 13px;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .section-item:hover {
+    .tree-node-row:hover {
       background: var(--surface-subtle);
       color: var(--text);
     }
 
-    .section-item.active {
+    .tree-node-row.active {
       background: var(--accent);
       color: #fff;
       font-weight: 500;
     }
 
-    .section-count {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+    .tree-node-row.is-root {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tree-node-row.is-root.active {
+      color: #fff;
+    }
+
+    .tree-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .tree-caret {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      border-radius: 3px;
       opacity: 0.75;
+    }
+    .tree-caret:hover {
+      background: rgba(128, 128, 128, 0.18);
+      opacity: 1;
+    }
+
+    .tree-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tree-right {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .tree-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.75;
+      padding: 0 4px;
+    }
+
+    .tree-actions {
+      display: none;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .tree-node-row:hover .tree-actions,
+    .tree-node-row.active .tree-actions {
+      display: inline-flex;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: inherit;
+      opacity: 0.75;
+      cursor: pointer;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .icon-btn:hover {
+      background: rgba(128, 128, 128, 0.22);
+      opacity: 1;
+    }
+
+    .tree-children {
+      margin-left: 12px;
+      padding-left: 6px;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .breadcrumb-item {
+      cursor: pointer;
+    }
+    .breadcrumb-item:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+    .breadcrumb-sep {
+      color: var(--text-faint);
+      font-family: var(--font-mono);
     }
 
     /* Main Content Area */
@@ -392,6 +453,17 @@
       font-size: 13px;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    .scope-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      cursor: pointer;
+      user-select: none;
     }
 
     /* Cards & Question Blocks */
@@ -433,6 +505,11 @@
       color: #92400E;
       border-color: #FDE68A;
     }
+    .badge-path {
+      background: var(--bg);
+      color: var(--text-faint);
+      font-family: var(--font-sans);
+    }
 
     .question-stem {
       font-size: 15px;
@@ -440,7 +517,7 @@
       color: var(--text);
     }
 
-    /* Standardized Image Gallery (Uniform & Crisp) */
+    /* Standardized Image Gallery */
     .image-gallery {
       display: flex;
       flex-wrap: wrap;
@@ -969,13 +1046,13 @@
 
     <!-- Main Workspace -->
     <div class="workspace">
-      <!-- 2-Level Sidebar -->
+      <!-- Unlimited Recursive Tree Sidebar -->
       <aside class="sidebar">
         <div class="sidebar-header">
-          <span class="sidebar-title">Môn học & Dạng bài</span>
-          <button class="btn btn-sm" id="btnAddSubject">+ Môn</button>
+          <span class="sidebar-title">Cây thư mục bài học</span>
+          <button class="btn btn-sm" id="btnAddRootNode">+ Mục gốc</button>
         </div>
-        <div class="subject-list" id="sidebarTree"></div>
+        <div class="tree-container" id="sidebarTree"></div>
       </aside>
 
       <!-- Active View Container -->
@@ -1060,7 +1137,6 @@
       }
     }
 
-    // Automatic smart image compression (keeps math text/graphs razor-sharp, shrinks file size by ~80%)
     function compressImageFile(fileOrBlob, maxDimension = 1280, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1085,12 +1161,10 @@
             canvas.height = height;
             const ctx = canvas.getContext('2d');
 
-            // Fill white background so transparent PNG snips don't turn black in JPEG/WebP
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(0, 0, width, height);
             ctx.drawImage(img, 0, 0, width, height);
 
-            // Try WebP first, fallback to JPEG
             let dataUrl = canvas.toDataURL('image/webp', quality);
             if (!dataUrl.startsWith('data:image/webp')) {
               dataUrl = canvas.toDataURL('image/jpeg', quality);
@@ -1106,53 +1180,19 @@
     }
 
     // =========================================================================
-    // 2. DEFAULT SEED DATA
+    // 2. DEFAULT SEED DATA & TREE SCHEMA MIGRATION (UNLIMITED DEPTH)
     // =========================================================================
     const DEFAULT_DATA = {
-      subjects: [
+      nodes: [
         {
           id: 'sub_gt1',
           name: 'Giải tích 1',
-          sections: [
+          questions: [],
+          children: [
             {
               id: 'sec_tp',
               name: 'Tích phân & Nguyên hàm',
               questions: [
-                {
-                  id: 'q_01',
-                  difficulty: 'short',
-                  stem: 'Tính tích phân xác định: $$I = \\int_{0}^{1} x e^{x^2} \\, dx$$',
-                  images: [],
-                  subQuestions: [
-                    {
-                      id: 'sq_01_a',
-                      type: 'mcq',
-                      prompt: 'Chọn giá trị đúng của $I$:',
-                      images: [],
-                      options: ['$\\frac{e - 1}{2}$', '$e - 1$', '$\\frac{e + 1}{2}$', '$2(e - 1)$'],
-                      correctOptionIndex: 0,
-                      solution: 'Đặt $u = x^2 \\Rightarrow du = 2x\\,dx \\Rightarrow x\\,dx = \\frac{du}{2}$. Đổi cận: $x=0 \\Rightarrow u=0$, $x=1 \\Rightarrow u=1$. Khi đó $I = \\frac{1}{2}\\int_0^1 e^u\\,du = \\frac{e-1}{2}$.',
-                      solutionImages: []
-                    }
-                  ]
-                },
-                {
-                  id: 'q_02',
-                  difficulty: 'short',
-                  stem: 'Tìm nguyên hàm $F(x) = \\int \\frac{2x + 1}{x^2 + x + 1} \\, dx$ (bỏ qua hằng số $C$).',
-                  images: [],
-                  subQuestions: [
-                    {
-                      id: 'sq_02_a',
-                      type: 'essay',
-                      prompt: 'Nhập biểu thức của $F(x)$:',
-                      images: [],
-                      answer: '\\ln(x^2+x+1)',
-                      solution: 'Nhận thấy tử số $(2x+1)$ chính là đạo hàm của mẫu số $(x^2+x+1)$. Do $x^2+x+1 > 0$ với mọi $x \\in \\mathbb{R}$, ta có $F(x) = \\ln(x^2+x+1) + C$.',
-                      solutionImages: []
-                    }
-                  ]
-                },
                 {
                   id: 'q_03',
                   difficulty: 'long',
@@ -1180,11 +1220,56 @@
                     }
                   ]
                 }
+              ],
+              children: [
+                {
+                  id: 'type_tp_db',
+                  name: 'Dạng 1: Phương pháp đổi biến số',
+                  children: [],
+                  questions: [
+                    {
+                      id: 'q_01',
+                      difficulty: 'short',
+                      stem: 'Tính tích phân xác định: $$I = \\int_{0}^{1} x e^{x^2} \\, dx$$',
+                      images: [],
+                      subQuestions: [
+                        {
+                          id: 'sq_01_a',
+                          type: 'mcq',
+                          prompt: 'Chọn giá trị đúng của $I$:',
+                          images: [],
+                          options: ['$\\frac{e - 1}{2}$', '$e - 1$', '$\\frac{e + 1}{2}$', '$2(e - 1)$'],
+                          correctOptionIndex: 0,
+                          solution: 'Đặt $u = x^2 \\Rightarrow du = 2x\\,dx \\Rightarrow x\\,dx = \\frac{du}{2}$. Đổi cận: $x=0 \\Rightarrow u=0$, $x=1 \\Rightarrow u=1$. Khi đó $I = \\frac{1}{2}\\int_0^1 e^u\\,du = \\frac{e-1}{2}$.',
+                          solutionImages: []
+                        }
+                      ]
+                    },
+                    {
+                      id: 'q_02',
+                      difficulty: 'short',
+                      stem: 'Tìm nguyên hàm $F(x) = \\int \\frac{2x + 1}{x^2 + x + 1} \\, dx$ (bỏ qua hằng số $C$).',
+                      images: [],
+                      subQuestions: [
+                        {
+                          id: 'sq_02_a',
+                          type: 'essay',
+                          prompt: 'Nhập biểu thức của $F(x)$:',
+                          images: [],
+                          answer: '\\ln(x^2+x+1)',
+                          solution: 'Nhận thấy tử số $(2x+1)$ chính là đạo hàm của mẫu số $(x^2+x+1)$. Do $x^2+x+1 > 0$ với mọi $x \\in \\mathbb{R}$, ta có $F(x) = \\ln(x^2+x+1) + C$.',
+                          solutionImages: []
+                        }
+                      ]
+                    }
+                  ]
+                }
               ]
             },
             {
               id: 'sec_gh',
               name: 'Giới hạn & Liên tục',
+              children: [],
               questions: [
                 {
                   id: 'q_04',
@@ -1211,10 +1296,12 @@
         {
           id: 'sub_dstt',
           name: 'Đại số tuyến tính',
-          sections: [
+          questions: [],
+          children: [
             {
               id: 'sec_mt',
               name: 'Định thức & Ma trận',
+              children: [],
               questions: [
                 {
                   id: 'q_05',
@@ -1241,16 +1328,66 @@
       examHistory: []
     };
 
+    function normalizeNodeRecursive(node) {
+      return {
+        id: node.id || uid('node'),
+        name: node.name || 'Mục chưa đặt tên',
+        children: Array.isArray(node.children) ? node.children.map(normalizeNodeRecursive) : [],
+        questions: Array.isArray(node.questions)
+          ? node.questions.map(q => ({
+              ...q,
+              images: Array.isArray(q.images) ? q.images : [],
+              subQuestions: Array.isArray(q.subQuestions)
+                ? q.subQuestions.map(sq => ({
+                    ...sq,
+                    images: Array.isArray(sq.images) ? sq.images : [],
+                    solutionImages: Array.isArray(sq.solutionImages) ? sq.solutionImages : []
+                  }))
+                : []
+            }))
+          : []
+      };
+    }
+
+    // Automatically converts legacy 2-level { subjects: [...] } or normalizes recursive { nodes: [...] }
+    function normalizeAppData(raw) {
+      if (!raw || typeof raw !== 'object') return structuredClone(DEFAULT_DATA);
+
+      let nodes = [];
+      if (Array.isArray(raw.nodes)) {
+        nodes = raw.nodes.map(normalizeNodeRecursive);
+      } else if (Array.isArray(raw.subjects)) {
+        nodes = raw.subjects.map(sub => ({
+          id: sub.id || uid('node'),
+          name: sub.name || 'Môn học',
+          questions: [],
+          children: Array.isArray(sub.sections)
+            ? sub.sections.map(sec => normalizeNodeRecursive({
+                id: sec.id,
+                name: sec.name,
+                questions: sec.questions,
+                children: []
+              }))
+            : []
+        }));
+      }
+
+      return {
+        nodes,
+        examHistory: Array.isArray(raw.examHistory) ? raw.examHistory : []
+      };
+    }
+
     // =========================================================================
-    // 3. APPLICATION STATE
+    // 3. APPLICATION STATE & RECURSIVE TREE HELPERS
     // =========================================================================
     let appData = structuredClone(DEFAULT_DATA);
 
     let state = {
       activeTab: 'practice', // 'practice' | 'exam' | 'library' | 'history'
-      selectedSubjectId: 'sub_gt1',
-      selectedSectionId: 'sec_tp',
-      expandedSubjects: new Set(['sub_gt1', 'sub_dstt']),
+      selectedNodeId: 'type_tp_db',
+      expandedNodes: new Set(['sub_gt1', 'sec_tp', 'sub_dstt']),
+      includeDescendants: true, // Include questions from sub-folders when practicing/testing/viewing
 
       // Practice state (10 questions)
       practicePool: [],
@@ -1267,12 +1404,91 @@
         minutes: 25
       },
       examQuestions: [],
-      examAnswers: {}, // subQId -> { type, value }
-      examSelfGrades: {}, // subQId -> boolean (true=correct, false=wrong)
+      examAnswers: {},
+      examSelfGrades: {},
       examRemainingSec: 0,
       examTotalSec: 0,
       examTimerId: null
     };
+
+    function findNodeById(nodeId, list = appData.nodes) {
+      for (const node of list) {
+        if (node.id === nodeId) return node;
+        const found = findNodeById(nodeId, node.children);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function getNodePath(nodeId, list = appData.nodes, trail = []) {
+      for (const node of list) {
+        const nextTrail = [...trail, node];
+        if (node.id === nodeId) return nextTrail;
+        const found = getNodePath(nodeId, node.children, nextTrail);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function removeNodeById(nodeId, list = appData.nodes) {
+      const idx = list.findIndex(n => n.id === nodeId);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+        return true;
+      }
+      for (const node of list) {
+        if (removeNodeById(nodeId, node.children)) return true;
+      }
+      return false;
+    }
+
+    function getFirstLeafOrNodeId(list = appData.nodes) {
+      if (!list.length) return null;
+      let curr = list[0];
+      while (curr.children && curr.children.length > 0) {
+        curr = curr.children[0];
+      }
+      return curr.id;
+    }
+
+    function expandAncestorsOf(nodeId) {
+      const path = getNodePath(nodeId);
+      if (path) {
+        path.slice(0, -1).forEach(n => state.expandedNodes.add(n.id));
+      }
+    }
+
+    // Collects questions from the selected node (and optionally all nested child nodes)
+    // Each entry includes { question, ownerNode, relativePath }
+    function collectQuestionEntries(node, recursive = true, prefixParts = []) {
+      if (!node) return [];
+      const currentParts = [...prefixParts, node.name];
+      let entries = node.questions.map(q => ({
+        question: q,
+        ownerNode: node,
+        relativePath: prefixParts.join(' / ')
+      }));
+
+      if (recursive && Array.isArray(node.children)) {
+        for (const child of node.children) {
+          entries = entries.concat(collectQuestionEntries(child, true, currentParts));
+        }
+      }
+      return entries;
+    }
+
+    function countTotalQuestions(node) {
+      if (!node) return 0;
+      let sum = node.questions.length;
+      for (const child of node.children) {
+        sum += countTotalQuestions(child);
+      }
+      return sum;
+    }
+
+    function getSelectedNode() {
+      return findNodeById(state.selectedNodeId) || appData.nodes[0] || null;
+    }
 
     // =========================================================================
     // 4. UTILITIES & MATH RENDERING
@@ -1358,16 +1574,6 @@
         .trim();
     }
 
-    function getCurrentSubject() {
-      return appData.subjects.find(s => s.id === state.selectedSubjectId) || appData.subjects[0] || null;
-    }
-
-    function getCurrentSection() {
-      const sub = getCurrentSubject();
-      if (!sub) return null;
-      return sub.sections.find(sec => sec.id === state.selectedSectionId) || sub.sections[0] || null;
-    }
-
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1392,118 +1598,154 @@
         .replace(/"/g, '&quot;');
     }
 
-    // =========================================================================
-    // 5. SIDEBAR & NAVIGATION
-    // =========================================================================
-    function renderSidebar() {
-      const container = document.getElementById('sidebarTree');
-      if (!appData.subjects.length) {
-        container.innerHTML = `<div style="font-size:12.5px;color:var(--text-faint);padding:8px;">Chưa có môn học nào. Bấm "+ Môn" để tạo.</div>`;
-        return;
-      }
+    function renderBreadcrumbHtml(nodeId) {
+      const path = getNodePath(nodeId);
+      if (!path || path.length === 0) return '';
+      return `
+        <div class="breadcrumb">
+          ${path.map((n, idx) => `
+            ${idx > 0 ? '<span class="breadcrumb-sep">/</span>' : ''}
+            <span class="breadcrumb-item" data-jump-node="${n.id}">${escapeHtml(n.name)}</span>
+          `).join('')}
+        </div>
+      `;
+    }
 
-      container.innerHTML = appData.subjects.map(sub => {
-        const isExpanded = state.expandedSubjects.has(sub.id);
-        const sectionsHtml = sub.sections.map(sec => {
-          const isActive = sec.id === state.selectedSectionId;
-          return `
-            <div class="section-item ${isActive ? 'active' : ''}" data-action="select-section" data-sub="${sub.id}" data-sec="${sec.id}">
-              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(sec.name)}</span>
-              <div style="display:flex;align-items:center;gap:4px;">
-                <span class="section-count">${sec.questions.length}</span>
-                ${state.activeTab === 'library' ? `
-                  <button class="icon-btn" style="${isActive ? 'color:#fff' : ''}" data-action="delete-section" data-sub="${sub.id}" data-sec="${sec.id}" title="Xóa dạng bài">×</button>
-                ` : ''}
-              </div>
-            </div>
-          `;
-        }).join('');
+    function bindBreadcrumbEvents(container) {
+      container.querySelectorAll('[data-jump-node]').forEach(el => {
+        el.onclick = () => {
+          if (state.examPhase === 'running') return;
+          state.selectedNodeId = el.dataset.jumpNode;
+          refreshPracticePool(false);
+          renderAll();
+        };
+      });
+    }
+
+    // =========================================================================
+    // 5. RECURSIVE TREE SIDEBAR & NAVIGATION
+    // =========================================================================
+    function renderTreeNodesHtml(nodes, depth = 0) {
+      return nodes.map(node => {
+        const hasChildren = node.children && node.children.length > 0;
+        const isExpanded = state.expandedNodes.has(node.id);
+        const isActive = node.id === state.selectedNodeId;
+        const totalQ = countTotalQuestions(node);
 
         return `
-          <div class="subject-group">
-            <div class="subject-header" data-action="toggle-subject" data-sub="${sub.id}">
-              <span>${isExpanded ? '▾' : '▸'} ${escapeHtml(sub.name)}</span>
-              <div class="subject-actions">
-                <button class="icon-btn" data-action="add-section" data-sub="${sub.id}" title="Thêm dạng bài">+ Dạng</button>
-                ${state.activeTab === 'library' ? `<button class="icon-btn" data-action="delete-subject" data-sub="${sub.id}" title="Xóa môn học">×</button>` : ''}
+          <div class="tree-branch">
+            <div class="tree-node-row ${isActive ? 'active' : ''} ${depth === 0 ? 'is-root' : ''}" data-action="select-node" data-id="${node.id}">
+              <div class="tree-left">
+                <span class="tree-caret" data-action="toggle-node" data-id="${node.id}">
+                  ${hasChildren ? (isExpanded ? '▾' : '▸') : '•'}
+                </span>
+                <span class="tree-label" title="${escapeHtml(node.name)}">${escapeHtml(node.name)}</span>
+              </div>
+              <div class="tree-right">
+                <div class="tree-actions">
+                  <button class="icon-btn" data-action="add-child" data-id="${node.id}" title="Thêm mục con bên trong">+</button>
+                  <button class="icon-btn" data-action="rename-node" data-id="${node.id}" title="Đổi tên mục">✎</button>
+                  <button class="icon-btn" data-action="delete-node" data-id="${node.id}" title="Xóa mục này">×</button>
+                </div>
+                <span class="tree-count" title="Tổng số bài tập (gồm cả mục con)">${totalQ}</span>
               </div>
             </div>
-            ${isExpanded ? `<div class="section-items">${sectionsHtml || '<div style="font-size:12px;color:var(--text-faint);padding:6px 10px;">Trống</div>'}</div>` : ''}
+            ${hasChildren && isExpanded ? `
+              <div class="tree-children">
+                ${renderTreeNodesHtml(node.children, depth + 1)}
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
+    }
 
-      container.querySelectorAll('[data-action="toggle-subject"]').forEach(el => {
+    function renderSidebar() {
+      const container = document.getElementById('sidebarTree');
+      if (!appData.nodes.length) {
+        container.innerHTML = `<div style="font-size:12.5px;color:var(--text-faint);padding:8px;">Chưa có mục nào. Bấm "+ Mục gốc" để bắt đầu tạo cây bài học.</div>`;
+        return;
+      }
+
+      container.innerHTML = renderTreeNodesHtml(appData.nodes, 0);
+
+      // Expand/Collapse caret
+      container.querySelectorAll('[data-action="toggle-node"]').forEach(el => {
         el.addEventListener('click', (e) => {
-          if (e.target.closest('button')) return;
-          const subId = el.dataset.sub;
-          if (state.expandedSubjects.has(subId)) state.expandedSubjects.delete(subId);
-          else state.expandedSubjects.add(subId);
+          e.stopPropagation();
+          const id = el.dataset.id;
+          if (state.expandedNodes.has(id)) state.expandedNodes.delete(id);
+          else state.expandedNodes.add(id);
           renderSidebar();
         });
       });
 
-      container.querySelectorAll('[data-action="select-section"]').forEach(el => {
+      // Select Node
+      container.querySelectorAll('[data-action="select-node"]').forEach(el => {
         el.addEventListener('click', (e) => {
-          if (e.target.closest('button')) return;
+          if (e.target.closest('button') || e.target.closest('[data-action="toggle-node"]')) return;
           if (state.examPhase === 'running') {
-            if (!confirm('Bạn đang trong bài thi bấm giờ. Chuyển dạng bài sẽ hủy bài thi hiện tại. Tiếp tục?')) return;
+            if (!confirm('Bạn đang trong bài thi bấm giờ. Chuyển mục sẽ hủy bài thi hiện tại. Tiếp tục?')) return;
             stopExamTimer();
             state.examPhase = 'setup';
           }
-          state.selectedSubjectId = el.dataset.sub;
-          state.selectedSectionId = el.dataset.sec;
+          state.selectedNodeId = el.dataset.id;
           refreshPracticePool(false);
           renderAll();
         });
       });
 
-      container.querySelectorAll('[data-action="add-section"]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+      // Add Child Node at any depth
+      container.querySelectorAll('[data-action="add-child"]').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
           e.stopPropagation();
-          const subId = btn.dataset.sub;
-          const name = prompt('Nhập tên dạng bài mới (VD: Tích phân từng phần):');
+          const parentNode = findNodeById(btn.dataset.id);
+          if (!parentNode) return;
+          const name = prompt(`Thêm mục con bên trong "${parentNode.name}":`);
           if (!name || !name.trim()) return;
-          const sub = appData.subjects.find(s => s.id === subId);
-          if (sub) {
-            const newSec = { id: uid('sec'), name: name.trim(), questions: [] };
-            sub.sections.push(newSec);
-            state.expandedSubjects.add(subId);
-            state.selectedSubjectId = subId;
-            state.selectedSectionId = newSec.id;
-            saveStateToDB(appData);
-            refreshPracticePool(false);
-            renderAll();
-          }
+          const newNode = {
+            id: uid('node'),
+            name: name.trim(),
+            children: [],
+            questions: []
+          };
+          parentNode.children.push(newNode);
+          state.expandedNodes.add(parentNode.id);
+          state.selectedNodeId = newNode.id;
+          await saveStateToDB(appData);
+          refreshPracticePool(false);
+          renderAll();
         });
       });
 
-      container.querySelectorAll('[data-action="delete-section"]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+      // Rename Node
+      container.querySelectorAll('[data-action="rename-node"]').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
           e.stopPropagation();
-          if (!confirm('Xóa dạng bài này và toàn bộ câu hỏi bên trong?')) return;
-          const sub = appData.subjects.find(s => s.id === btn.dataset.sub);
-          if (sub) {
-            sub.sections = sub.sections.filter(sec => sec.id !== btn.dataset.sec);
-            if (state.selectedSectionId === btn.dataset.sec) {
-              state.selectedSectionId = sub.sections[0]?.id || null;
-            }
-            saveStateToDB(appData);
-            renderAll();
-          }
+          const node = findNodeById(btn.dataset.id);
+          if (!node) return;
+          const newName = prompt('Nhập tên mới:', node.name);
+          if (!newName || !newName.trim() || newName.trim() === node.name) return;
+          node.name = newName.trim();
+          await saveStateToDB(appData);
+          renderAll();
         });
       });
 
-      container.querySelectorAll('[data-action="delete-subject"]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+      // Delete Node
+      container.querySelectorAll('[data-action="delete-node"]').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
           e.stopPropagation();
-          if (!confirm('Xóa môn học này và tất cả dạng bài bên trong?')) return;
-          appData.subjects = appData.subjects.filter(s => s.id !== btn.dataset.sub);
-          if (state.selectedSubjectId === btn.dataset.sub) {
-            state.selectedSubjectId = appData.subjects[0]?.id || null;
-            state.selectedSectionId = appData.subjects[0]?.sections[0]?.id || null;
+          const node = findNodeById(btn.dataset.id);
+          if (!node) return;
+          if (!confirm(`Xóa "${node.name}" cùng toàn bộ mục con và câu hỏi bên trong?`)) return;
+          removeNodeById(node.id);
+          if (!findNodeById(state.selectedNodeId)) {
+            state.selectedNodeId = getFirstLeafOrNodeId();
+            if (state.selectedNodeId) expandAncestorsOf(state.selectedNodeId);
           }
-          saveStateToDB(appData);
+          await saveStateToDB(appData);
+          refreshPracticePool(false);
           renderAll();
         });
       });
@@ -1513,38 +1755,45 @@
     // 6. PRACTICE MODE (10 QUESTIONS)
     // =========================================================================
     function refreshPracticePool(notify = true) {
-      const sec = getCurrentSection();
+      const node = getSelectedNode();
       state.solvedSubIds.clear();
       state.wrongSubIds.clear();
       state.openSolutions.clear();
-      if (!sec || !sec.questions.length) {
+      if (!node) {
         state.practicePool = [];
         return;
       }
-      state.practicePool = shuffleArray(sec.questions).slice(0, 10);
+      const entries = collectQuestionEntries(node, state.includeDescendants);
+      if (!entries.length) {
+        state.practicePool = [];
+        return;
+      }
+      state.practicePool = shuffleArray(entries).slice(0, 10);
       if (notify) showToast('Đã bốc bộ câu hỏi mới.');
     }
 
     function renderPracticeView(container) {
-      const sub = getCurrentSubject();
-      const sec = getCurrentSection();
+      const node = getSelectedNode();
 
-      if (!sub || !sec) {
-        container.innerHTML = `<div class="empty-state">Hãy chọn hoặc tạo một Môn học và Dạng bài ở thanh bên trái để bắt đầu luyện tập.</div>`;
+      if (!node) {
+        container.innerHTML = `<div class="empty-state">Hãy chọn hoặc tạo một mục bài học ở thanh bên trái để bắt đầu luyện tập.</div>`;
         return;
       }
 
-      const totalSubCount = state.practicePool.reduce((acc, q) => acc + q.subQuestions.length, 0);
+      const allEntries = collectQuestionEntries(node, state.includeDescendants);
+      const hasChildren = node.children && node.children.length > 0;
+
+      const totalSubCount = state.practicePool.reduce((acc, item) => acc + item.question.subQuestions.length, 0);
       const solvedCount = state.practicePool.reduce(
-        (acc, q) => acc + q.subQuestions.filter(sq => state.solvedSubIds.has(sq.id)).length,
+        (acc, item) => acc + item.question.subQuestions.filter(sq => state.solvedSubIds.has(sq.id)).length,
         0
       );
 
       let cardsHtml = '';
-      if (sec.questions.length === 0) {
+      if (allEntries.length === 0) {
         cardsHtml = `
           <div class="empty-state">
-            <p style="margin-bottom:12px;">Dạng bài <strong>${escapeHtml(sec.name)}</strong> chưa có câu hỏi nào.</p>
+            <p style="margin-bottom:12px;">Mục <strong>${escapeHtml(node.name)}</strong> chưa có câu hỏi nào.</p>
             <button class="btn btn-primary" id="btnGoAddFirst">+ Thêm câu hỏi đầu tiên</button>
           </div>
         `;
@@ -1557,7 +1806,8 @@
           </div>
         `;
       } else {
-        cardsHtml = state.practicePool.map((q, qIdx) => {
+        cardsHtml = state.practicePool.map((entry, qIdx) => {
+          const q = entry.question;
           const allSubsSolved = q.subQuestions.every(sq => state.solvedSubIds.has(sq.id));
           if (allSubsSolved) return '';
 
@@ -1614,7 +1864,10 @@
           return `
             <div class="card">
               <div class="card-header">
-                <span style="font-weight:600;color:var(--text-muted);font-size:13px;">Câu ${qIdx + 1}</span>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-weight:600;color:var(--text-muted);font-size:13px;">Câu ${qIdx + 1}</span>
+                  ${entry.relativePath ? `<span class="badge badge-path">${escapeHtml(entry.relativePath)}</span>` : ''}
+                </div>
                 <span class="badge ${q.difficulty === 'long' ? 'badge-long' : 'badge-short'}">
                   ${q.difficulty === 'long' ? 'Bài dài' : 'Bài ngắn'}
                 </span>
@@ -1630,8 +1883,15 @@
       container.innerHTML = `
         <div class="page-header">
           <div>
-            <div class="page-title">${escapeHtml(sec.name)}</div>
-            <div class="page-subtitle">Môn: ${escapeHtml(sub.name)} · Kho hiện có ${sec.questions.length} bài · Đã giải đúng ${solvedCount}/${totalSubCount} ý trong lượt này</div>
+            ${renderBreadcrumbHtml(node.id)}
+            <div class="page-title">${escapeHtml(node.name)}</div>
+            <div class="page-subtitle">Phạm vi hiện tại có <strong>${allEntries.length} bài</strong> · Đã giải đúng ${solvedCount}/${totalSubCount} ý trong lượt này</div>
+            ${hasChildren ? `
+              <label class="scope-toggle">
+                <input type="checkbox" id="chkIncludeDescendants" ${state.includeDescendants ? 'checked' : ''} />
+                <span>Gộp cả câu hỏi trong các mục con bên trong</span>
+              </label>
+            ` : ''}
           </div>
           <div style="display:flex;gap:8px;">
             <button class="btn" id="btnRefreshPractice">↻ Refresh (10 câu mới)</button>
@@ -1643,6 +1903,16 @@
 
       renderMathIn(container);
       bindLightboxEvents(container);
+      bindBreadcrumbEvents(container);
+
+      const chkDesc = document.getElementById('chkIncludeDescendants');
+      if (chkDesc) {
+        chkDesc.onchange = () => {
+          state.includeDescendants = chkDesc.checked;
+          refreshPracticePool(false);
+          renderPracticeView(container);
+        };
+      }
 
       const btnRefresh = document.getElementById('btnRefreshPractice');
       if (btnRefresh) btnRefresh.onclick = () => { refreshPracticePool(true); renderPracticeView(container); };
@@ -1651,7 +1921,7 @@
       if (btnRefreshDone) btnRefreshDone.onclick = () => { refreshPracticePool(true); renderPracticeView(container); };
 
       const btnQuickAdd = document.getElementById('btnQuickAddFromPractice') || document.getElementById('btnGoAddFirst');
-      if (btnQuickAdd) btnQuickAdd.onclick = () => openQuestionModal(null);
+      if (btnQuickAdd) btnQuickAdd.onclick = () => openQuestionModal(null, node);
 
       container.querySelectorAll('[data-action="practice-mcq"]').forEach(btn => {
         btn.onclick = () => {
@@ -1720,18 +1990,19 @@
     }
 
     function startExamSession() {
-      const sec = getCurrentSection();
-      if (!sec) return;
+      const node = getSelectedNode();
+      if (!node) return;
 
-      const shorts = shuffleArray(sec.questions.filter(q => q.difficulty === 'short'));
-      const longs = shuffleArray(sec.questions.filter(q => q.difficulty === 'long'));
+      const entries = collectQuestionEntries(node, state.includeDescendants);
+      const shorts = shuffleArray(entries.filter(e => e.question.difficulty === 'short'));
+      const longs = shuffleArray(entries.filter(e => e.question.difficulty === 'long'));
 
       const pickedShorts = shorts.slice(0, state.examConfig.shortCount);
       const pickedLongs = longs.slice(0, state.examConfig.longCount);
       const combined = [...pickedShorts, ...pickedLongs];
 
       if (combined.length === 0) {
-        showToast('Dạng bài này chưa có câu hỏi phù hợp với cấu hình đã chọn.');
+        showToast('Mục này chưa có câu hỏi phù hợp với cấu hình đã chọn.');
         return;
       }
 
@@ -1764,8 +2035,8 @@
 
     function submitExamSession(autoSubmitted = false) {
       stopExamTimer();
-      state.examQuestions.forEach(q => {
-        q.subQuestions.forEach(sq => {
+      state.examQuestions.forEach(entry => {
+        entry.question.subQuestions.forEach(sq => {
           if (sq.type === 'essay') {
             const mf = document.getElementById(`mf_exam_${sq.id}`);
             if (mf) {
@@ -1776,8 +2047,8 @@
       });
 
       let hasEssay = false;
-      state.examQuestions.forEach(q => {
-        q.subQuestions.forEach(sq => {
+      state.examQuestions.forEach(entry => {
+        entry.question.subQuestions.forEach(sq => {
           if (sq.type === 'essay') {
             hasEssay = true;
             if (state.examSelfGrades[sq.id] === undefined) {
@@ -1795,12 +2066,15 @@
     }
 
     function finalizeAndSaveExamRecord() {
-      const sec = getCurrentSection();
+      const node = getSelectedNode();
+      const path = node ? getNodePath(node.id) : null;
+      const fullLabel = path ? path.map(n => n.name).join(' / ') : 'Không xác định';
+
       let totalSub = 0;
       let correctSub = 0;
 
-      state.examQuestions.forEach(q => {
-        q.subQuestions.forEach(sq => {
+      state.examQuestions.forEach(entry => {
+        entry.question.subQuestions.forEach(sq => {
           totalSub += 1;
           if (sq.type === 'mcq') {
             const picked = state.examAnswers[sq.id]?.value;
@@ -1815,7 +2089,7 @@
       const record = {
         id: uid('exam'),
         date: new Date().toISOString(),
-        sectionName: sec ? sec.name : 'Không xác định',
+        sectionName: fullLabel,
         config: `${state.examConfig.shortCount} ngắn + ${state.examConfig.longCount} dài`,
         timeLimitMinutes: state.examConfig.minutes,
         timeSpentSeconds: spent,
@@ -1827,23 +2101,31 @@
     }
 
     function renderExamView(container) {
-      const sub = getCurrentSubject();
-      const sec = getCurrentSection();
+      const node = getSelectedNode();
 
-      if (!sub || !sec) {
-        container.innerHTML = `<div class="empty-state">Vui lòng chọn một Dạng bài ở thanh bên trái để thiết lập bài ôn tập bấm giờ.</div>`;
+      if (!node) {
+        container.innerHTML = `<div class="empty-state">Vui lòng chọn một mục bài học ở thanh bên trái để thiết lập bài ôn tập bấm giờ.</div>`;
         return;
       }
 
       if (state.examPhase === 'setup') {
-        const shortAvailable = sec.questions.filter(q => q.difficulty === 'short').length;
-        const longAvailable = sec.questions.filter(q => q.difficulty === 'long').length;
+        const entries = collectQuestionEntries(node, state.includeDescendants);
+        const shortAvailable = entries.filter(e => e.question.difficulty === 'short').length;
+        const longAvailable = entries.filter(e => e.question.difficulty === 'long').length;
+        const hasChildren = node.children && node.children.length > 0;
 
         container.innerHTML = `
           <div class="page-header">
             <div>
-              <div class="page-title">Ôn tập bấm giờ — ${escapeHtml(sec.name)}</div>
-              <div class="page-subtitle">Kho hiện có: <strong>${shortAvailable} bài ngắn</strong> và <strong>${longAvailable} bài dài</strong></div>
+              ${renderBreadcrumbHtml(node.id)}
+              <div class="page-title">Ôn tập bấm giờ — ${escapeHtml(node.name)}</div>
+              <div class="page-subtitle">Phạm vi hiện có: <strong>${shortAvailable} bài ngắn</strong> và <strong>${longAvailable} bài dài</strong></div>
+              ${hasChildren ? `
+                <label class="scope-toggle">
+                  <input type="checkbox" id="chkExamDescendants" ${state.includeDescendants ? 'checked' : ''} />
+                  <span>Gộp cả câu hỏi trong các mục con bên trong</span>
+                </label>
+              ` : ''}
             </div>
           </div>
 
@@ -1883,6 +2165,16 @@
           </div>
         `;
 
+        bindBreadcrumbEvents(container);
+
+        const chkExamDesc = document.getElementById('chkExamDescendants');
+        if (chkExamDesc) {
+          chkExamDesc.onchange = () => {
+            state.includeDescendants = chkExamDesc.checked;
+            renderExamView(container);
+          };
+        }
+
         container.querySelectorAll('.preset-card').forEach(card => {
           card.onclick = () => {
             const p = card.dataset.preset;
@@ -1903,7 +2195,8 @@
 
       if (state.examPhase === 'running') {
         const letters = ['A', 'B', 'C', 'D'];
-        const qHtml = state.examQuestions.map((q, idx) => {
+        const qHtml = state.examQuestions.map((entry, idx) => {
+          const q = entry.question;
           const subs = q.subQuestions.map(sq => {
             if (sq.type === 'mcq') {
               const currentPick = state.examAnswers[sq.id]?.value;
@@ -1936,7 +2229,10 @@
           return `
             <div class="card">
               <div class="card-header">
-                <span style="font-weight:700;">Bài ${idx + 1}</span>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-weight:700;">Bài ${idx + 1}</span>
+                  ${entry.relativePath ? `<span class="badge badge-path">${escapeHtml(entry.relativePath)}</span>` : ''}
+                </div>
                 <span class="badge ${q.difficulty === 'long' ? 'badge-long' : 'badge-short'}">${q.difficulty === 'long' ? 'Bài dài' : 'Bài ngắn'}</span>
               </div>
               ${q.stem ? `<div class="question-stem">${q.stem}</div>` : ''}
@@ -1949,7 +2245,7 @@
         container.innerHTML = `
           <div class="exam-bar">
             <div>
-              <div style="font-weight:600;">Đang làm bài: ${escapeHtml(sec.name)}</div>
+              <div style="font-weight:600;">Đang làm bài: ${escapeHtml(node.name)}</div>
               <div style="font-size:12px;color:var(--text-muted);">${state.examQuestions.length} bài tập · Tự luận sẽ tự đối chiếu sau khi nộp</div>
             </div>
             <div style="display:flex;align-items:center;gap:16px;">
@@ -1965,7 +2261,7 @@
 
         container.querySelectorAll('[data-action="exam-pick-mcq"]').forEach(btn => {
           btn.onclick = () => {
-            state.examQuestions.forEach(q => q.subQuestions.forEach(sq => {
+            state.examQuestions.forEach(entry => entry.question.subQuestions.forEach(sq => {
               if (sq.type === 'essay') {
                 const mf = document.getElementById(`mf_exam_${sq.id}`);
                 if (mf) state.examAnswers[sq.id] = { type: 'essay', value: mf.value };
@@ -1990,7 +2286,8 @@
         let totalSub = 0;
         let correctSub = 0;
 
-        const reviewHtml = state.examQuestions.map((q, idx) => {
+        const reviewHtml = state.examQuestions.map((entry, idx) => {
+          const q = entry.question;
           const subsHtml = q.subQuestions.map(sq => {
             totalSub += 1;
             if (sq.type === 'mcq') {
@@ -2052,7 +2349,10 @@
           return `
             <div class="card">
               <div class="card-header">
-                <span style="font-weight:700;">Bài ${idx + 1}</span>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-weight:700;">Bài ${idx + 1}</span>
+                  ${entry.relativePath ? `<span class="badge badge-path">${escapeHtml(entry.relativePath)}</span>` : ''}
+                </div>
                 <span class="badge ${q.difficulty === 'long' ? 'badge-long' : 'badge-short'}">${q.difficulty === 'long' ? 'Bài dài' : 'Bài ngắn'}</span>
               </div>
               ${q.stem ? `<div class="question-stem">${q.stem}</div>` : ''}
@@ -2110,17 +2410,20 @@
     // 8. LIBRARY & QUESTION EDITOR (WITH MULTI-IMAGE PASTE IN ALL 3 ZONES)
     // =========================================================================
     function renderLibraryView(container) {
-      const sub = getCurrentSubject();
-      const sec = getCurrentSection();
+      const node = getSelectedNode();
 
-      if (!sub || !sec) {
-        container.innerHTML = `<div class="empty-state">Hãy tạo hoặc chọn một Dạng bài bên trái để quản lý câu hỏi.</div>`;
+      if (!node) {
+        container.innerHTML = `<div class="empty-state">Hãy tạo hoặc chọn một mục bài học bên trái để quản lý câu hỏi.</div>`;
         return;
       }
 
-      const listHtml = sec.questions.length === 0
-        ? `<div class="empty-state">Chưa có bài tập nào trong dạng <strong>${escapeHtml(sec.name)}</strong>.</div>`
-        : sec.questions.map((q, idx) => {
+      const entries = collectQuestionEntries(node, state.includeDescendants);
+      const hasChildren = node.children && node.children.length > 0;
+
+      const listHtml = entries.length === 0
+        ? `<div class="empty-state">Chưa có bài tập nào trong mục <strong>${escapeHtml(node.name)}</strong>.</div>`
+        : entries.map((entry, idx) => {
+            const q = entry.question;
             const totalImgs = (q.images?.length || 0) + q.subQuestions.reduce((sum, s) => sum + (s.images?.length || 0) + (s.solutionImages?.length || 0), 0);
             const subSummary = q.subQuestions.map((sq, sIdx) => `
               <div style="padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:4px;margin-top:6px;">
@@ -2136,15 +2439,16 @@
             return `
               <div class="card">
                 <div class="card-header">
-                  <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                     <strong>#${idx + 1}</strong>
                     <span class="badge ${q.difficulty === 'long' ? 'badge-long' : 'badge-short'}">${q.difficulty === 'long' ? 'Bài dài' : 'Bài ngắn'}</span>
                     <span class="badge">${q.subQuestions.length} ý hỏi</span>
                     ${totalImgs > 0 ? `<span class="badge">${totalImgs} ảnh</span>` : ''}
+                    ${entry.relativePath ? `<span class="badge badge-path">${escapeHtml(entry.relativePath)}</span>` : ''}
                   </div>
                   <div style="display:flex;gap:6px;">
-                    <button class="btn btn-sm" data-action="edit-q" data-qid="${q.id}">Sửa</button>
-                    <button class="btn btn-sm btn-danger" data-action="delete-q" data-qid="${q.id}">Xóa</button>
+                    <button class="btn btn-sm" data-action="edit-q" data-qid="${q.id}" data-owner="${entry.ownerNode.id}">Sửa</button>
+                    <button class="btn btn-sm btn-danger" data-action="delete-q" data-qid="${q.id}" data-owner="${entry.ownerNode.id}">Xóa</button>
                   </div>
                 </div>
                 ${q.stem ? `<div class="question-stem">${q.stem}</div>` : ''}
@@ -2157,8 +2461,15 @@
       container.innerHTML = `
         <div class="page-header">
           <div>
-            <div class="page-title">Kho bài tập: ${escapeHtml(sec.name)}</div>
-            <div class="page-subtitle">Môn: ${escapeHtml(sub.name)} · Tổng cộng ${sec.questions.length} bài tập</div>
+            ${renderBreadcrumbHtml(node.id)}
+            <div class="page-title">Kho bài tập: ${escapeHtml(node.name)}</div>
+            <div class="page-subtitle">Hiển thị ${entries.length} bài tập (tạo mới sẽ lưu trực tiếp vào <strong>${escapeHtml(node.name)}</strong>)</div>
+            ${hasChildren ? `
+              <label class="scope-toggle">
+                <input type="checkbox" id="chkLibDescendants" ${state.includeDescendants ? 'checked' : ''} />
+                <span>Hiển thị cả câu hỏi từ các mục con bên trong</span>
+              </label>
+            ` : ''}
           </div>
           <button class="btn btn-primary" id="btnNewQuestion">+ Tạo câu hỏi mới</button>
         </div>
@@ -2167,21 +2478,32 @@
 
       renderMathIn(container);
       bindLightboxEvents(container);
+      bindBreadcrumbEvents(container);
 
-      document.getElementById('btnNewQuestion').onclick = () => openQuestionModal(null);
+      const chkLibDesc = document.getElementById('chkLibDescendants');
+      if (chkLibDesc) {
+        chkLibDesc.onchange = () => {
+          state.includeDescendants = chkLibDesc.checked;
+          renderLibraryView(container);
+        };
+      }
+
+      document.getElementById('btnNewQuestion').onclick = () => openQuestionModal(null, node);
 
       container.querySelectorAll('[data-action="edit-q"]').forEach(btn => {
         btn.onclick = () => {
-          const q = sec.questions.find(item => item.id === btn.dataset.qid);
-          if (q) openQuestionModal(q);
+          const owner = findNodeById(btn.dataset.owner) || node;
+          const q = owner.questions.find(item => item.id === btn.dataset.qid);
+          if (q) openQuestionModal(q, owner);
         };
       });
 
       container.querySelectorAll('[data-action="delete-q"]').forEach(btn => {
-        btn.onclick = () => {
+        btn.onclick = async () => {
           if (!confirm('Xóa bài tập này khỏi kho?')) return;
-          sec.questions = sec.questions.filter(item => item.id !== btn.dataset.qid);
-          saveStateToDB(appData);
+          const owner = findNodeById(btn.dataset.owner) || node;
+          owner.questions = owner.questions.filter(item => item.id !== btn.dataset.qid);
+          await saveStateToDB(appData);
           refreshPracticePool(false);
           renderLibraryView(container);
         };
@@ -2189,9 +2511,9 @@
     }
 
     // Question Editor Modal (Supports Ctrl+V image paste in Stem, each SubQuestion, and each Solution)
-    function openQuestionModal(existingQuestion) {
-      const sec = getCurrentSection();
-      if (!sec) return;
+    function openQuestionModal(existingQuestion, targetNode) {
+      const target = targetNode || getSelectedNode();
+      if (!target) return;
 
       const draft = existingQuestion
         ? structuredClone(existingQuestion)
@@ -2298,7 +2620,7 @@
           <div class="modal-backdrop">
             <div class="modal-dialog">
               <div class="modal-header">
-                <span>${existingQuestion ? 'Chỉnh sửa bài tập' : 'Thêm bài tập mới vào: ' + escapeHtml(sec.name)}</span>
+                <span>${existingQuestion ? 'Chỉnh sửa bài tập' : 'Thêm bài tập mới vào: ' + escapeHtml(target.name)}</span>
                 <button class="icon-btn" id="btnCloseModal" style="font-size:18px;">×</button>
               </div>
               <div class="modal-body">
@@ -2350,7 +2672,6 @@
           </div>
         `;
 
-        // Sync inputs to draft
         function syncDraftFromDom() {
           draft.difficulty = document.getElementById('edDifficulty').value;
           draft.stem = document.getElementById('edStem').value;
@@ -2428,7 +2749,6 @@
 
         updateLivePreview();
 
-        // Bind Paste Events on all paste zones
         modalRoot.querySelectorAll('.paste-zone[data-paste-zone]').forEach(zone => {
           zone.addEventListener('paste', async (e) => {
             const items = e.clipboardData?.items;
@@ -2447,14 +2767,12 @@
           });
         });
 
-        // Bind File Input Upload fallback
         modalRoot.querySelectorAll('input[type="file"][data-file-zone]').forEach(inp => {
           inp.addEventListener('change', async (e) => {
             await handleImageFilesAdded(inp.dataset.fileZone, e.target.files);
           });
         });
 
-        // Bind Remove Thumbnail buttons
         modalRoot.querySelectorAll('[data-remove-img-zone]').forEach(btn => {
           btn.onclick = (e) => {
             e.stopPropagation();
@@ -2546,10 +2864,10 @@
           }
 
           if (existingQuestion) {
-            const idx = sec.questions.findIndex(q => q.id === existingQuestion.id);
-            if (idx !== -1) sec.questions[idx] = draft;
+            const idx = target.questions.findIndex(q => q.id === existingQuestion.id);
+            if (idx !== -1) target.questions[idx] = draft;
           } else {
-            sec.questions.push(draft);
+            target.questions.push(draft);
           }
 
           await saveStateToDB(appData);
@@ -2597,7 +2915,7 @@
                 <thead>
                   <tr>
                     <th>Thời gian thi</th>
-                    <th>Dạng bài</th>
+                    <th>Phạm vi ôn tập</th>
                     <th>Cấu trúc đề</th>
                     <th>Thời gian làm bài</th>
                     <th>Kết quả</th>
@@ -2622,7 +2940,7 @@
     }
 
     // =========================================================================
-    // 10. GLOBAL RENDER & INITIALIZATION (WITH MIGRATION FROM LOCALSTORAGE)
+    // 10. GLOBAL RENDER & INITIALIZATION
     // =========================================================================
     function renderAll() {
       document.querySelectorAll('#navTabs .nav-tab').forEach(tab => {
@@ -2651,19 +2969,19 @@
       });
     });
 
-    // Add Subject
-    document.getElementById('btnAddSubject').addEventListener('click', async () => {
-      const name = prompt('Nhập tên Môn học mới (VD: Giải tích 2, Xác suất thống kê):');
+    // Add Root Node (Top-level Subject/Folder)
+    document.getElementById('btnAddRootNode').addEventListener('click', async () => {
+      const name = prompt('Nhập tên Mục gốc / Môn học mới (VD: Giải tích 2, Xác suất thống kê):');
       if (!name || !name.trim()) return;
-      const newSub = {
-        id: uid('sub'),
+      const newRoot = {
+        id: uid('node'),
         name: name.trim(),
-        sections: [{ id: uid('sec'), name: 'Dạng bài 1', questions: [] }]
+        children: [],
+        questions: []
       };
-      appData.subjects.push(newSub);
-      state.expandedSubjects.add(newSub.id);
-      state.selectedSubjectId = newSub.id;
-      state.selectedSectionId = newSub.sections[0].id;
+      appData.nodes.push(newRoot);
+      state.expandedNodes.add(newRoot.id);
+      state.selectedNodeId = newRoot.id;
       await saveStateToDB(appData);
       refreshPracticePool(false);
       renderAll();
@@ -2682,7 +3000,7 @@
       showToast('Đã xuất file sao lưu JSON (bao gồm toàn bộ hình ảnh)!');
     });
 
-    // Import JSON
+    // Import JSON (supports both new recursive nodes & legacy 2-level subjects)
     document.getElementById('btnImportJson').addEventListener('click', () => {
       document.getElementById('fileImportInput').click();
     });
@@ -2694,16 +3012,12 @@
       reader.onload = async (evt) => {
         try {
           const parsed = JSON.parse(evt.target.result);
-          if (!parsed || !Array.isArray(parsed.subjects)) {
+          if (!parsed || (!Array.isArray(parsed.nodes) && !Array.isArray(parsed.subjects))) {
             throw new Error('Cấu trúc file JSON không hợp lệ.');
           }
-          appData = {
-            subjects: parsed.subjects,
-            examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : []
-          };
-          state.selectedSubjectId = appData.subjects[0]?.id || null;
-          state.selectedSectionId = appData.subjects[0]?.sections[0]?.id || null;
-          if (state.selectedSubjectId) state.expandedSubjects.add(state.selectedSubjectId);
+          appData = normalizeAppData(parsed);
+          state.selectedNodeId = getFirstLeafOrNodeId();
+          if (state.selectedNodeId) expandAncestorsOf(state.selectedNodeId);
           await saveStateToDB(appData);
           refreshPracticePool(false);
           renderAll();
@@ -2719,16 +3033,15 @@
     // Boot Application
     window.addEventListener('DOMContentLoaded', async () => {
       const dbData = await loadStateFromDB();
-      if (dbData && Array.isArray(dbData.subjects)) {
-        appData = dbData;
+      if (dbData && (Array.isArray(dbData.nodes) || Array.isArray(dbData.subjects))) {
+        appData = normalizeAppData(dbData);
       } else {
-        // Check if legacy localStorage data exists and migrate automatically
         const legacyRaw = localStorage.getItem(LEGACY_LOCALSTORAGE_KEY);
         if (legacyRaw) {
           try {
             const parsed = JSON.parse(legacyRaw);
-            if (parsed && Array.isArray(parsed.subjects)) {
-              appData = parsed;
+            if (parsed && (Array.isArray(parsed.nodes) || Array.isArray(parsed.subjects))) {
+              appData = normalizeAppData(parsed);
             }
           } catch {}
         }
@@ -2736,9 +3049,10 @@
       }
 
       updateStorageBadge(appData);
-      state.selectedSubjectId = appData.subjects[0]?.id || null;
-      state.selectedSectionId = appData.subjects[0]?.sections[0]?.id || null;
-      if (state.selectedSubjectId) state.expandedSubjects.add(state.selectedSubjectId);
+      if (!findNodeById(state.selectedNodeId)) {
+        state.selectedNodeId = getFirstLeafOrNodeId();
+      }
+      if (state.selectedNodeId) expandAncestorsOf(state.selectedNodeId);
 
       refreshPracticePool(false);
       renderAll();
